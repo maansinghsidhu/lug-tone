@@ -1,0 +1,25 @@
+appId: com.northfield.lugtone
+name: Radial Lug Pitch Equalizer & Clear
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "radial_drumhead_canvas"
+- assertVisible:
+    id: "txt_center_hz"
+- tapOn:
+    id: "btn_strike_sample"
+- assertVisible:
+    id: "txt_lug_action_status"
+- tapOn:
+    id: "lug_node_2"
+- assertVisible:
+    id: "input_manual_lug_hz"
+- tapOn:
+    id: "btn_apply_manual_hz"
+- takeScreenshot: "01-radial-lug-pitch"
+- tapOn:
+    id: "btn_clear_lugs"
+- assertVisible:
+    id: "txt_lug_spread"
+- takeScreenshot: "01-radial-lug-cleared"

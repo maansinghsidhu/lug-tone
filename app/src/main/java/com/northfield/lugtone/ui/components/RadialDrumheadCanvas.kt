@@ -23,6 +23,7 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,6 +40,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -191,32 +193,40 @@ private fun LugRimNode(
     val fg = when {
         action == LugAction.LOCKED -> colorScheme.onSecondaryContainer
         isSelected -> colorScheme.onPrimaryContainer
+        isNextStar -> colorScheme.onTertiaryContainer
         else -> colorScheme.onSurface
     }
+    val density = LocalDensity.current
+    val clampedDensity = Density(density.density, fontScale = minOf(density.fontScale, 1.15f))
 
-    Box(
-        modifier = modifier
-            .size(48.dp)
-            .clip(CircleShape)
-            .background(bg)
-            .border(if (isSelected) 2.5.dp else 1.5.dp, borderColor, CircleShape)
-            .clickable(onClick = onSelect)
-            .semantics { contentDescription = "Lug ${index + 1}" }
-            .testTag("lug_node_${index + 1}"),
-        contentAlignment = Alignment.Center,
-    ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                text = "#${index + 1}",
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Bold,
-                color = fg,
-            )
-            Text(
-                text = measuredHz?.let { String.format(Locale.US, "%.0f", it) } ?: "--",
-                style = TabularMonoSmall.copy(fontSize = 10.sp),
-                color = fg,
-            )
+    CompositionLocalProvider(LocalDensity provides clampedDensity) {
+        Box(
+            modifier = modifier
+                .size(48.dp)
+                .clip(CircleShape)
+                .background(bg)
+                .border(if (isSelected) 2.5.dp else 1.5.dp, borderColor, CircleShape)
+                .clickable(onClick = onSelect)
+                .semantics { contentDescription = "Lug ${index + 1}" }
+                .testTag("lug_node_${index + 1}"),
+            contentAlignment = Alignment.Center,
+        ) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(
+                    text = "#${index + 1}",
+                    fontSize = 11.sp,
+                    lineHeight = 11.sp,
+                    maxLines = 1,
+                    fontWeight = FontWeight.Bold,
+                    color = fg,
+                )
+                Text(
+                    text = measuredHz?.let { String.format(Locale.US, "%.0f", it) } ?: "--",
+                    style = TabularMonoSmall.copy(fontSize = 10.sp, lineHeight = 11.sp),
+                    maxLines = 1,
+                    color = fg,
+                )
+            }
         }
     }
 }

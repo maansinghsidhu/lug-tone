@@ -38,6 +38,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.northfield.lugtone.R
@@ -54,14 +55,19 @@ fun LugToneApp(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var activeTab by rememberSaveable { mutableStateOf(LugToneDestination.WORKBENCH) }
-    var handledShortcut by rememberSaveable { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
 
-    LaunchedEffect(initialShortcutShell, state.kits.size) {
-        if (!handledShortcut && !initialShortcutShell.isNullOrBlank() && state.kits.isNotEmpty()) {
-            viewModel.handleShortcutShellType(initialShortcutShell)
+    LaunchedEffect(initialShortcutShell) {
+        if (!initialShortcutShell.isNullOrBlank()) {
+            viewModel.queueShortcutNavigation(initialShortcutShell)
+        }
+    }
+
+    LaunchedEffect(state.pendingShortcutShell, state.kits.size) {
+        val shortcut = state.pendingShortcutShell
+        if (!shortcut.isNullOrBlank() && state.kits.isNotEmpty()) {
+            viewModel.consumeShortcutNavigation()
             activeTab = LugToneDestination.WORKBENCH
-            handledShortcut = true
         }
     }
 
@@ -95,6 +101,10 @@ fun LugToneApp(
                             text = state.activeKit?.name ?: stringResource(R.string.app_name),
                             style = MaterialTheme.typography.titleLarge,
                             maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(end = 8.dp),
                         )
                         if (state.isPro) {
                             Badge(
@@ -197,28 +207,28 @@ private fun LugToneBottomBar(
             selected = activeTab == LugToneDestination.WORKBENCH,
             onClick = { onSelectTab(LugToneDestination.WORKBENCH) },
             icon = { Icon(Icons.Default.GraphicEq, contentDescription = null) },
-            label = { Text(stringResource(R.string.nav_workbench), maxLines = 1) },
+            label = { Text(stringResource(R.string.nav_workbench), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             modifier = Modifier.testTag("nav_workbench"),
         )
         NavigationBarItem(
             selected = activeTab == LugToneDestination.KIT_MATRIX,
             onClick = { onSelectTab(LugToneDestination.KIT_MATRIX) },
             icon = { Icon(Icons.Default.LibraryMusic, contentDescription = null) },
-            label = { Text(stringResource(R.string.nav_kit_matrix), maxLines = 1) },
+            label = { Text(stringResource(R.string.nav_kit_matrix), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             modifier = Modifier.testTag("nav_kit_matrix"),
         )
         NavigationBarItem(
             selected = activeTab == LugToneDestination.AI_ADVISOR,
             onClick = { onSelectTab(LugToneDestination.AI_ADVISOR) },
             icon = { Icon(Icons.Default.AutoAwesome, contentDescription = null) },
-            label = { Text(stringResource(R.string.nav_ai_advisor), maxLines = 1) },
+            label = { Text(stringResource(R.string.nav_ai_advisor), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             modifier = Modifier.testTag("nav_ai_advisor"),
         )
         NavigationBarItem(
             selected = activeTab == LugToneDestination.SETTINGS,
             onClick = { onSelectTab(LugToneDestination.SETTINGS) },
             icon = { Icon(Icons.Default.Settings, contentDescription = null) },
-            label = { Text(stringResource(R.string.nav_settings), maxLines = 1) },
+            label = { Text(stringResource(R.string.nav_settings), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             modifier = Modifier.testTag("nav_settings"),
         )
     }

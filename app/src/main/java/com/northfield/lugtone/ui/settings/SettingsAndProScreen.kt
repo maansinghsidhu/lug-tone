@@ -48,6 +48,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
+import com.northfield.lugtone.BuildConfig
 import com.northfield.lugtone.R
 import com.northfield.lugtone.data.billing.ProPlan
 import com.northfield.lugtone.ui.LugToneUiState
@@ -212,13 +213,15 @@ private fun ProPlansCard(
                 Text(stringResource(R.string.pro_restore_purchases))
             }
 
-            TogglePreferenceRow(
-                title = stringResource(R.string.pro_debug_preview_title),
-                subtitle = stringResource(R.string.pro_debug_preview_desc),
-                checked = state.preferences.proPreviewEnabled,
-                onCheckedChange = onToggleProPreview,
-                switchTag = "switch_pro_preview",
-            )
+            if (BuildConfig.DEBUG) {
+                TogglePreferenceRow(
+                    title = stringResource(R.string.pro_debug_preview_title),
+                    subtitle = stringResource(R.string.pro_debug_preview_desc),
+                    checked = state.preferences.proPreviewEnabled,
+                    onCheckedChange = onToggleProPreview,
+                    switchTag = "switch_pro_preview",
+                )
+            }
         }
     }
 }
@@ -334,6 +337,9 @@ private fun HardwarePreferencesCard(
                 Text(
                     text = stringResource(R.string.prefs_a4_reference, state.preferences.a4ReferenceHz.toInt()),
                     style = TabularMonoMedium,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 8.dp),
                 )
                 Row {
                     IconButton(

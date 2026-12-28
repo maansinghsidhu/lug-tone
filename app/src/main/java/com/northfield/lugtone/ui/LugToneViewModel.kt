@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.Application
 import android.graphics.Bitmap
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.northfield.lugtone.data.ai.AiTuningAdvice
 import com.northfield.lugtone.data.ai.LugToneAiAdvisor
@@ -40,6 +41,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.serialization.json.Json
 
 data class LugToneUiState(
     val kits: List<DrumKit> = emptyList(),
@@ -56,6 +58,7 @@ data class LugToneUiState(
     val liveAnalysis: BesselAnalysisResult? = null,
     val isAiAnalyzing: Boolean = false,
     val aiAdvice: AiTuningAdvice? = null,
+    val pendingShortcutShell: String? = null,
     val feedbackBanner: String? = null,
 ) {
     val isPro: Boolean get() = billing.isPro
@@ -63,6 +66,7 @@ data class LugToneUiState(
 
 class LugToneViewModel @JvmOverloads constructor(
     application: Application,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
     private val kitRepository: KitRepository = KitRepository(
         LugToneDatabase.getInstance(application).lugToneDao(),
     ),
@@ -76,12 +80,21 @@ class LugToneViewModel @JvmOverloads constructor(
     private val audioEngine: AudioCaptureEngine = AudioCaptureEngine(),
 ) : AndroidViewModel(application) {
 
-    private val headSideFlow = MutableStateFlow(HeadSide.BATTER)
-    private val starStepFlow = MutableStateFlow(0)
+    private val headSideFlow = MutableStateFlow(
+        savedStateHandle.get<String>(KEY_HEAD_SIDE)?.let {
+            runCatching { HeadSide.valueOf(it) }.getOrNull()
+        } ?: HeadSide.BATTER,
+    )
+    private val starStepFlow = MutableStateFlow(savedStateHandle.get<Int>(KEY_STAR_STEP) ?: 0)
     private val micListeningFlow = MutableStateFlow(false)
     private val liveAnalysisFlow = MutableStateFlow<BesselAnalysisResult?>(null)
     private val aiAnalyzingFlow = MutableStateFlow(false)
-    private val aiAdviceFlow = MutableStateFlow<AiTuningAdvice?>(null)
+    private val aiAdviceFlow = MutableStateFlow(
+        savedStateHandle.get<String>(KEY_AI_ADVICE_JSON)?.let {
+            runCatching { Json.decodeFromString(AiTuningAdvice.serializer(), it) }.getOrNull()
+        },
+    )
+    private val pendingShortcutFlow = MutableStateFlow(savedStateHandle.get<String>(KEY_PENDING_SHORTCUT))
     private val feedbackBannerFlow = MutableStateFlow<String?>(null)
 
     private var micJob: Job? = null
@@ -111,8 +124,9 @@ class LugToneViewModel @JvmOverloads constructor(
         coreFlow,
         sessionFlow,
         aiAdviceFlow,
+        pendingShortcutFlow,
         feedbackBannerFlow,
-    ) { core, session, advice, banner ->
+    ) { core, session, advice, pendingShortcut, banner ->
         val activeKit = core.kits.firstOrNull { it.id == core.prefs.activeKitId }
             ?: core.kits.firstOrNull()
         val activeShell = activeKit?.shells?.firstOrNull { it.id == core.prefs.activeShellId }
@@ -145,6 +159,7 @@ class LugToneViewModel @JvmOverloads constructor(
             liveAnalysis = session.liveAnalysis,
             isAiAnalyzing = session.aiBusy,
             aiAdvice = advice,
+            pendingShortcutShell = pendingShortcut,
             feedbackBanner = banner ?: core.billing.statusMessage ?: core.cloud.statusMessage,
         )
     }.stateIn(
@@ -162,7 +177,7 @@ class LugToneViewModel @JvmOverloads constructor(
     fun selectKit(kitId: String) {
         val kit = uiState.value.kits.firstOrNull { it.id == kitId } ?: return
         val firstShell = kit.shells.firstOrNull()?.id ?: ""
-        starStepFlow.value = 0
+        updateStarStep(0)
         viewModelScope.launch {
             preferencesRepository.setActiveSelection(kit.id, firstShell)
         }
@@ -171,11 +186,23 @@ class LugToneViewModel @JvmOverloads constructor(
     fun selectShell(shellId: String) {
         val kit = uiState.value.activeKit ?: return
         if (kit.shells.none { it.id == shellId }) return
-        starStepFlow.value = 0
+        updateStarStep(0)
         liveAnalysisFlow.value = null
         viewModelScope.launch {
             preferencesRepository.setActiveSelection(kit.id, shellId)
         }
+    }
+
+    fun queueShortcutNavigation(rawShellType: String) {
+        savedStateHandle[KEY_PENDING_SHORTCUT] = rawShellType
+        pendingShortcutFlow.value = rawShellType
+    }
+
+    fun consumeShortcutNavigation() {
+        val raw = pendingShortcutFlow.value ?: return
+        savedStateHandle[KEY_PENDING_SHORTCUT] = null
+        pendingShortcutFlow.value = null
+        handleShortcutShellType(raw)
     }
 
     fun handleShortcutShellType(rawShellType: String) {
@@ -191,15 +218,16 @@ class LugToneViewModel @JvmOverloads constructor(
     }
 
     fun setHeadSide(side: HeadSide) {
+        savedStateHandle[KEY_HEAD_SIDE] = side.name
         headSideFlow.value = side
-        starStepFlow.value = 0
+        updateStarStep(0)
     }
 
     fun selectLug(lugIndex: Int) {
         val shell = uiState.value.activeShell ?: return
         val order = StarPatternSequencer.sequenceFor(shell.lugCount)
         val step = order.indexOf(lugIndex).takeIf { it >= 0 } ?: 0
-        starStepFlow.value = step
+        updateStarStep(step)
     }
 
     fun advanceStarStep() {
@@ -210,7 +238,12 @@ class LugToneViewModel @JvmOverloads constructor(
             targetHz = shell.targetHzFor(side),
             currentStep = starStepFlow.value,
         )
-        starStepFlow.value = next
+        updateStarStep(next)
+    }
+
+    private fun updateStarStep(step: Int) {
+        savedStateHandle[KEY_STAR_STEP] = step
+        starStepFlow.value = step
     }
 
     fun toggleMicListening(hasPermission: Boolean) {
@@ -391,6 +424,7 @@ class LugToneViewModel @JvmOverloads constructor(
         viewModelScope.launch {
             aiAnalyzingFlow.value = true
             val advice = aiAdvisor.analyzeKit(kit, genre, userNotes, headPhoto)
+            savedStateHandle[KEY_AI_ADVICE_JSON] = Json.encodeToString(AiTuningAdvice.serializer(), advice)
             aiAdviceFlow.value = advice
             aiAnalyzingFlow.value = false
         }
@@ -515,4 +549,11 @@ class LugToneViewModel @JvmOverloads constructor(
         val liveAnalysis: BesselAnalysisResult?,
         val aiBusy: Boolean,
     )
+
+    companion object {
+        private const val KEY_HEAD_SIDE = "head_side"
+        private const val KEY_STAR_STEP = "star_step"
+        private const val KEY_AI_ADVICE_JSON = "ai_advice_json"
+        private const val KEY_PENDING_SHORTCUT = "pending_shortcut"
+    }
 }

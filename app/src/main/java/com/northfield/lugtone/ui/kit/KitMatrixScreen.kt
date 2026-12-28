@@ -205,6 +205,9 @@ private fun KitMatrixHeader(
         Text(
             text = stringResource(R.string.kit_matrix_title),
             style = MaterialTheme.typography.headlineSmall,
+            modifier = Modifier
+                .weight(1f)
+                .padding(end = 8.dp),
         )
         Button(
             onClick = { if (canCreate) onAddClick() else onNavigateToPro() },
@@ -339,7 +342,13 @@ private fun ShellIntervalCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(text = row.shellName, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = row.shellName,
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 8.dp),
+                )
                 Text(
                     text = "${row.nearestNote} (${String.format(Locale.US, "%+d", row.centsOffset)}c)",
                     style = TabularMonoMedium,
@@ -424,6 +433,9 @@ private fun DriftLogCard(log: HeadDriftLog) {
                 Text(
                     text = "${log.shellName} · ${log.headBrandModel}",
                     style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 8.dp),
                 )
                 Text(
                     text = stringResource(R.string.workbench_delta_format, log.avgDeltaHz),
