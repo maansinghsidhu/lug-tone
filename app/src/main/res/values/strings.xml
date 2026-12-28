@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LugTone</string>
+    <string name="nav_workbench">Workbench</string>
+    <string name="nav_kit_matrix">Kit Bank</string>
+    <string name="nav_ai_advisor">AI Advisor</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="shortcut_snare_short">Snare</string>
+    <string name="shortcut_snare_long">Tune Snare Drumhead</string>
+    <string name="shortcut_tom_short">Tom</string>
+    <string name="shortcut_tom_long">Tune Rack &amp; Floor Toms</string>
+    <string name="shortcut_kick_short">Kick</string>
+    <string name="shortcut_kick_long">Tune Kick Drum</string>
+
+    <string name="widget_description">Active drum kit pitch targets and lug balance telemetry</string>
+    <string name="widget_title_format">%1$s · %2$s</string>
+    <string name="widget_balanced">Lugs balanced</string>
+    <string name="widget_needs_torque">Check lug spread</string>
+    <string name="widget_open_tuner">Open Workbench</string>
+
+    <string name="mode_batter">Batter</string>
+    <string name="mode_resonant">Resonant</string>
+    <string name="lugs_count_label">%1$d Lugs</string>
+    <string name="diameter_inches_format">%1$d"</string>
+
+    <string name="workbench_target_label">Target</string>
+    <string name="workbench_fundamental_label">Center (0,1)</string>
+    <string name="workbench_edge_mode_label">Lug Edge (1,1)</string>
+    <string name="workbench_spread_label">Spread</string>
+    <string name="workbench_hz_format">%1$.1f Hz</string>
+    <string name="workbench_delta_format">%1$+.1f Hz</string>
+    <string name="workbench_band_lock">Band Lock</string>
+    <string name="workbench_band_lock_desc">Isolates lug overtone inside ±%1$.0f Hz to prevent mode jumping</string>
+    <string name="workbench_mic_listen">Listen Mic</string>
+    <string name="workbench_mic_stop">Stop Mic</string>
+    <string name="workbench_tap_sample">Strike Lug #%1$d</string>
+    <string name="workbench_next_star_lug">Next Star Lug #%1$d</string>
+    <string name="workbench_clear_lugs">Clear Lugs</string>
+    <string name="workbench_lug_locked">Locked ±0.5 Hz</string>
+    <string name="workbench_lug_tighten">Tighten rod</string>
+    <string name="workbench_lug_loosen">Loosen rod</string>
+    <string name="workbench_lug_unmeasured">Tap lug #%1$d near rim</string>
+    <string name="workbench_permission_rationale">Microphone access powers real-time FFT and Goertzel pitch detection in device memory without saving audio.</string>
+    <string name="workbench_grant_mic">Allow Mic</string>
+    <string name="workbench_manual_hz_title">Set Lug #%1$d Pitch</string>
+    <string name="workbench_manual_hz_hint">Measured Hz</string>
+    <string name="workbench_apply">Apply</string>
+    <string name="workbench_cancel">Cancel</string>
+    <string name="workbench_step_star">Advance Star</string>
+
+    <string name="kit_matrix_title">Studio Kit Bank</string>
+    <string name="kit_add_kit">New Kit</string>
+    <string name="kit_pro_limit_notice">Free tier includes 1 full 5-piece kit. Upgrade to Pro for unlimited kits and venue banks.</string>
+    <string name="kit_interval_matrix_title">Batter / Resonant &amp; Interval Matrix</string>
+    <string name="kit_ratio_format">Ratio %1$.2fx (%2$+.1f st)</string>
+    <string name="kit_interval_step_format">Interval from prev: %1$s (%2$+.1f st)</string>
+    <string name="kit_share_csv">Export CSV</string>
+    <string name="kit_share_text">Share Sheet</string>
+    <string name="kit_export_pdf">Branded PDF Card (Pro)</string>
+    <string name="kit_drift_log_title">Head-Wear Tension Drift Log</string>
+    <string name="kit_add_drift_log">Log Head Drift</string>
+    <string name="kit_drift_head_hint">Head model (e.g. Coated Ambassador)</string>
+    <string name="kit_drift_notes_hint">Session notes (venues, dampeners)</string>
+    <string name="kit_new_name_hint">Kit name (e.g. Maple Jazz Club)</string>
+    <string name="kit_new_venue_hint">Room / Venue</string>
+    <string name="kit_delete_confirm_title">Delete Kit?</string>
+    <string name="kit_delete_confirm_body">Remove %1$s and its saved shell tunings from this device?</string>
+    <string name="kit_delete">Delete</string>
+
+    <string name="ai_advisor_title">Acoustic AI Advisor</string>
+    <string name="ai_advisor_subtitle">Multimodal drumhead &amp; sympathetic buzz tuner powered by Gemini 2.5 Flash</string>
+    <string name="ai_genre_label">Target Genre</string>
+    <string name="ai_pick_photo">Attach Head Photo</string>
+    <string name="ai_clear_photo">Remove Photo</string>
+    <string name="ai_photo_attached">Drumhead photo attached</string>
+    <string name="ai_problem_hint">Describe ring, snare buzz, or room issue (optional)</string>
+    <string name="ai_analyze_cta">Analyze Kit &amp; Suggest Hz</string>
+    <string name="ai_analyzing">Analyzing shell resonances…</string>
+    <string name="ai_apply_targets">Apply Targets to Kit</string>
+    <string name="ai_applied_toast">Applied AI targets to active kit</string>
+    <string name="ai_pro_gate_title">Pro Feature: AI Drumhead Advisor</string>
+    <string name="ai_pro_gate_desc">Unlock Gemini 2.5 Flash photo diagnostics, buzz isolation tips, and instant genre target prescriptions.</string>
+    <string name="ai_unlock_pro">View Pro Plans</string>
+
+    <string name="settings_title">Pro, Sync &amp; Hardware</string>
+    <string name="pro_status_active">LugTone Pro Active</string>
+    <string name="pro_status_free">Free Tier · Offline Equalizer</string>
+    <string name="pro_plan_monthly">Monthly · $3.99/mo</string>
+    <string name="pro_plan_yearly">Annual · $24.99/yr (Best Value)</string>
+    <string name="pro_plan_lifetime">Lifetime Unlock · $49.99</string>
+    <string name="pro_restore_purchases">Restore Purchases</string>
+    <string name="pro_pending_notice">Purchase pending Google Play confirmation.</string>
+    <string name="pro_debug_preview_title">Test Pro Preview (Offline QA)</string>
+    <string name="pro_debug_preview_desc">Simulate Pro entitlements locally for offline testing without Play Billing.</string>
+
+    <string name="sync_title">Cloud Kit Vault (Pro)</string>
+    <string name="sync_sign_in_google">Sign In with Google</string>
+    <string name="sync_sign_out">Sign Out</string>
+    <string name="sync_now">Sync Vault Now</string>
+    <string name="sync_signed_in_as">Signed in as %1$s</string>
+    <string name="sync_offline_ready">Optional cloud backup · Local data always works offline</string>
+
+    <string name="prefs_dynamic_color">Material You Dynamic Color</string>
+    <string name="prefs_dynamic_color_desc">Use wallpaper palette instead of Anodized Copper &amp; Maple</string>
+    <string name="prefs_haptic_lock">Precision Haptic Lock Pulse</string>
+    <string name="prefs_haptic_lock_desc">Vibrate when a lug reaches ±0.5 Hz of target</string>
+    <string name="prefs_a4_reference">A4 Pitch Reference: %1$d Hz</string>
+    <string name="prefs_export_json">Export JSON Backup</string>
+    <string name="prefs_import_json">Import JSON Backup</string>
+    <string name="prefs_privacy_policy">Privacy Policy</string>
+    <string name="prefs_privacy_summary">Microphone DSP runs strictly in volatile memory. Zero audio stored, zero ads.</string>
+</resources>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LugTone</string>
+    <string name="nav_workbench">Werkbank</string>
+    <string name="nav_kit_matrix">Set-Bank</string>
+    <string name="nav_ai_advisor">KI-Berater</string>
+    <string name="nav_settings">Einstellungen</string>
+
+    <string name="shortcut_snare_short">Snare</string>
+    <string name="shortcut_snare_long">Snare-Fell stimmen</string>
+    <string name="shortcut_tom_short">Tom</string>
+    <string name="shortcut_tom_long">Rack- &amp; Floor-Toms stimmen</string>
+    <string name="shortcut_kick_short">Kick</string>
+    <string name="shortcut_kick_long">Bassdrum stimmen</string>
+
+    <string name="widget_description">Aktive Trommel-Tonhöhenziele und Stimmschrauben-Telemetrie</string>
+    <string name="widget_title_format">%1$s · %2$s</string>
+    <string name="widget_balanced">Schrauben im Gleichgewicht</string>
+    <string name="widget_needs_torque">Schraubenabstand prüfen</string>
+    <string name="widget_open_tuner">Werkbank öffnen</string>
+
+    <string name="mode_batter">Schlagfell</string>
+    <string name="mode_resonant">Resonanzfell</string>
+    <string name="lugs_count_label">%1$d Stimmschrauben</string>
+    <string name="diameter_inches_format">%1$d\"</string>
+
+    <string name="workbench_target_label">Ziel</string>
+    <string name="workbench_fundamental_label">Mitte (0,1)</string>
+    <string name="workbench_edge_mode_label">Schraubenrand (1,1)</string>
+    <string name="workbench_spread_label">Abweichung</string>
+    <string name="workbench_hz_format">%1$.1f Hz</string>
+    <string name="workbench_delta_format">%1$+.1f Hz</string>
+    <string name="workbench_band_lock">Band-Sperre</string>
+    <string name="workbench_band_lock_desc">Isoliert Obertöne innerhalb von ±%1$.0f Hz zur Vermeidung von Frequenzsprüngen</string>
+    <string name="workbench_mic_listen">Mikrofon lauschen</string>
+    <string name="workbench_mic_stop">Mikrofon stoppen</string>
+    <string name="workbench_tap_sample">Schraube #%1$d anschlagen</string>
+    <string name="workbench_next_star_lug">Nächste Stern-Schraube #%1$d</string>
+    <string name="workbench_clear_lugs">Schrauben zurücksetzen</string>
+    <string name="workbench_lug_locked">Gesperrt ±0,5 Hz</string>
+    <string name="workbench_lug_tighten">Schraube anziehen</string>
+    <string name="workbench_lug_loosen">Schraube lösen</string>
+    <string name="workbench_lug_unmeasured">Schraube #%1$d nah am Reif anschlagen</string>
+    <string name="workbench_permission_rationale">Mikrofonzugriff ermöglicht Echtzeit-FFT- und Goertzel-Tonhöhenerkennung im Gerätespeicher ohne Audioaufzeichnung.</string>
+    <string name="workbench_grant_mic">Mikrofon erlauben</string>
+    <string name="workbench_manual_hz_title">Tonhöhe für Schraube #%1$d festlegen</string>
+    <string name="workbench_manual_hz_hint">Gemessene Hz</string>
+    <string name="workbench_apply">Anwenden</string>
+    <string name="workbench_cancel">Abbrechen</string>
+    <string name="workbench_step_star">Stern fortsetzen</string>
+
+    <string name="kit_matrix_title">Studio-Set-Bank</string>
+    <string name="kit_add_kit">Neues Set</string>
+    <string name="kit_pro_limit_notice">Die kostenlose Version enthält 1 vollständiges 5-teiliges Set. Upgrade auf Pro für unbegrenzte Sets und Venue-Bänke.</string>
+    <string name="kit_interval_matrix_title">Schlag- / Resonanzfell &amp; Intervallmatrix</string>
+    <string name="kit_ratio_format">Verhältnis %1$.2fx (%2$+.1f st)</string>
+    <string name="kit_interval_step_format">Intervall zum Vorgänger: %1$s (%2$+.1f st)</string>
+    <string name="kit_share_csv">CSV exportieren</string>
+    <string name="kit_share_text">Tabelle teilen</string>
+    <string name="kit_export_pdf">Gedruckte PDF-Karte (Pro)</string>
+    <string name="kit_drift_log_title">Fellverschleiß- und Spannungsdrift-Protokoll</string>
+    <string name="kit_add_drift_log">Felldrift protokollieren</string>
+    <string name="kit_drift_head_hint">Fellmodell (z. B. Coated Ambassador)</string>
+    <string name="kit_drift_notes_hint">Session-Notizen (Raum, Dämpfung)</string>
+    <string name="kit_new_name_hint">Set-Name (z. B. Maple Jazz Club)</string>
+    <string name="kit_new_venue_hint">Raum / Club</string>
+    <string name="kit_delete_confirm_title">Set löschen?</string>
+    <string name="kit_delete_confirm_body">%1$s und dessen gespeicherte Kesseltunings von diesem Gerät entfernen?</string>
+    <string name="kit_delete">Löschen</string>
+
+    <string name="ai_advisor_title">Akustik-KI-Berater</string>
+    <string name="ai_advisor_subtitle">Multimodaler Fell- &amp; Snare-Teppich-Tuner mit Gemini 2.5 Flash</string>
+    <string name="ai_genre_label">Zielgenre</string>
+    <string name="ai_pick_photo">Fellfoto anhängen</string>
+    <string name="ai_clear_photo">Foto entfernen</string>
+    <string name="ai_photo_attached">Fellfoto angehängt</string>
+    <string name="ai_problem_hint">Nachklang, Rasseln oder Raumproblem beschreiben (optional)</string>
+    <string name="ai_analyze_cta">Set analysieren &amp; Hz vorschlagen</string>
+    <string name="ai_analyzing">Kesselresonanzen werden analysiert…</string>
+    <string name="ai_apply_targets">Ziele auf Set anwenden</string>
+    <string name="ai_applied_toast">KI-Ziele auf aktives Set angewendet</string>
+    <string name="ai_pro_gate_title">Pro-Funktion: KI-Fellberater</string>
+    <string name="ai_pro_gate_desc">Schalte Gemini 2.5 Flash-Fotodiagnostik, Tipps zur Rasselisolierung und genrebezogene Zielvorgaben frei.</string>
+    <string name="ai_unlock_pro">Pro-Pläne ansehen</string>
+
+    <string name="settings_title">Pro, Sync &amp; Hardware</string>
+    <string name="pro_status_active">LugTone Pro Aktiv</string>
+    <string name="pro_status_free">Kostenlos · Offline-Equalizer</string>
+    <string name="pro_plan_monthly">Monatlich · 3,99 $/Mo</string>
+    <string name="pro_plan_yearly">Jährlich · 24,99 $/Jahr (Bester Wert)</string>
+    <string name="pro_plan_lifetime">Unbegrenzter Zugriff · 49,99 $</string>
+    <string name="pro_restore_purchases">Käufe wiederherstellen</string>
+    <string name="pro_pending_notice">Kauf wartet auf Google Play-Bestätigung.</string>
+    <string name="pro_debug_preview_title">Pro-Vorschau testen (Offline-QS)</string>
+    <string name="pro_debug_preview_desc">Simuliere Pro-Berechtigungen lokal für Offlinetests ohne Play Billing.</string>
+
+    <string name="sync_title">Cloud-Set-Tresor (Pro)</string>
+    <string name="sync_sign_in_google">Mit Google anmelden</string>
+    <string name="sync_sign_out">Abmelden</string>
+    <string name="sync_now">Tresor jetzt synchronisieren</string>
+    <string name="sync_signed_in_as">Angemeldet als %1$s</string>
+    <string name="sync_offline_ready">Optionales Cloud-Backup · Lokale Daten arbeiten immer offline</string>
+
+    <string name="prefs_dynamic_color">Material You Dynamische Farben</string>
+    <string name="prefs_dynamic_color_desc">Hintergrundbild-Palette statt Eloxiertem Kupfer &amp; Ahorn verwenden</string>
+    <string name="prefs_haptic_lock">Präziser haptischer Einrastimpuls</string>
+    <string name="prefs_haptic_lock_desc">Vibrieren, wenn eine Schraube ±0,5 Hz des Ziels erreicht</string>
+    <string name="prefs_a4_reference">A4-Referenztonhöhe: %1$d Hz</string>
+    <string name="prefs_export_json">JSON-Backup exportieren</string>
+    <string name="prefs_import_json">JSON-Backup importieren</string>
+    <string name="prefs_privacy_policy">Datenschutzrichtlinie</string>
+    <string name="prefs_privacy_summary">Mikrofon-DSP läuft streng im flüchtigen Speicher. Keine Audioppeicherung, keine Werbung.</string>
+</resources>

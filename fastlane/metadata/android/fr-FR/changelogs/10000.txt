@@ -1,0 +1,1 @@
+v1.0.0 : Sortie initiale avec atelier radial de 4 à 12 tirants, DSP Bessel, guide en étoile, impulsion haptique ±0.5 Hz, banque de kits et conseiller IA optionnel avec coffre cloud.

@@ -1,0 +1,17 @@
+LugTone est un atelier radial de précision et une banque de kits de studio pour batteurs et techniciens cherchant un équilibre acoustique rapide et sans publicité.
+
+FONCTIONNALITÉS CLÉS (VERSION GRATUITE 100% HORS-LIGNE)
+• Atelier radial des tirants : Radar polygonal interactif (4, 6, 8, 10 et 12 tirants) affichant les Hz en temps réel par rapport à la cible.
+• DSP Bessel à porte transitoire : Sépare la fondamentale centrale (0,1) du ton de bord (1,1) dans une bande verrouillée pour éviter les sauts de mode.
+• Guide de serrage en étoile : Flèches animées pour asseoir la peau uniformément.
+• Impulsion haptique de précision : Confirmation tactile instantanée lorsqu'un tirant entre dans ±0.5 Hz de la cible.
+• Banque de kits et intervalles musicaux : Enregistrez les cibles de frappe et résonante avec ratios en temps réel, raccourcis et widget.
+• Export CSV et partage de feuilles d'accordage.
+
+LUGTONE PRO (OPTIONNEL)
+• Conseiller acoustique IA (Gemini 2.5 Flash) : Analyse les photos de peaux et les Hz pour suggérer des cibles par genre et éliminer les bourdonnements.
+• Kits illimités et journal de dérive de tension.
+• Fiche PDF personnalisée et coffre cloud des kits.
+
+CONFIDENTIALITÉ ET ZÉRO PUB
+Le DSP du micro fonctionne exclusivement en mémoire volatile. Zéro audio enregistré, zéro publicité.

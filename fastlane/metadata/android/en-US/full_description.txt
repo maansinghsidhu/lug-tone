@@ -1,0 +1,17 @@
+LugTone is a precision radial drumhead tuner and studio kit memory bank built for drummers and drum technicians who want fast, repeatable acoustic balance without trial lockouts or ads.
+
+KEY FEATURES (100% OFFLINE FREE TIER)
+• Radial Drumhead Lug-Map Workbench: Interactive 4, 6, 8, 10, and 12-lug polygon radar plotting live Hz per tension rod against your target pitch ring.
+• Transient-Gated Bessel Mode DSP: Separates circular-membrane (0,1) center fundamental from (1,1) lug-edge pitch inside a user-locked frequency band—stopping mode jumping near tension rods.
+• Guided Star-Pattern Torque Sequence: Animated cross-drumhead torque arrows show the exact next tension rod to balance head seating evenly.
+• Precision Haptic Lock Pulse: Crisp tactile confirmation the instant a lug enters +/- 0.5 Hz of your target frequency.
+• Studio Kit Bank & Musical Intervals: Save Snare, Kick, and Tom batter/resonant targets with real-time ratio and musical interval spacing, plus quick-launch shortcuts and a home screen widget.
+• Plain-Text & CSV Tuning Sheet Share: Send clean tuning cards to stage techs and engineers.
+
+LUGTONE PRO (OPTIONAL UPGRADE)
+• Acoustic AI Advisor (Gemini 2.5 Flash): Analyze drumhead photos and measured shell Hz to suggest genre-specific batter/resonant targets and eliminate sympathetic snare buzz.
+• Unlimited Kits & Tension Drift Logs: Store multiple venue kits and track head-wear pitch drift over time.
+• Branded PDF Tuning Card & Cloud Kit Vault: Export studio PDF cards and optionally sync across devices.
+
+PRIVACY & ZERO ADS
+Live microphone DSP runs strictly in volatile memory. Audio is never recorded or uploaded. Zero ads, zero forced sign-in.

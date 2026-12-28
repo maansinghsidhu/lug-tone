@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LugTone</string>
+    <string name="nav_workbench">ワークベンチ</string>
+    <string name="nav_kit_matrix">キットバンク</string>
+    <string name="nav_ai_advisor">AIアドバイザー</string>
+    <string name="nav_settings">設定</string>
+
+    <string name="shortcut_snare_short">スネア</string>
+    <string name="shortcut_snare_long">スネアヘッドをチューニング</string>
+    <string name="shortcut_tom_short">タム</string>
+    <string name="shortcut_tom_long">ラック＆フロアタムをチューニング</string>
+    <string name="shortcut_kick_short">キック</string>
+    <string name="shortcut_kick_long">バスドラムをチューニング</string>
+
+    <string name="widget_description">アクティブなドラムピッチ目標とラグバランスのテレメトリー</string>
+    <string name="widget_title_format">%1$s · %2$s</string>
+    <string name="widget_balanced">ラグのバランス良好</string>
+    <string name="widget_needs_torque">ラグのばらつきを確認</string>
+    <string name="widget_open_tuner">ワークベンチを開く</string>
+
+    <string name="mode_batter">打面ヘッド</string>
+    <string name="mode_resonant">裏面ヘッド</string>
+    <string name="lugs_count_label">%1$dラグ</string>
+    <string name="diameter_inches_format">%1$dインチ</string>
+
+    <string name="workbench_target_label">目標</string>
+    <string name="workbench_fundamental_label">中心 (0,1)</string>
+    <string name="workbench_edge_mode_label">ラグ端 (1,1)</string>
+    <string name="workbench_spread_label">スプレッド</string>
+    <string name="workbench_hz_format">%1$.1f Hz</string>
+    <string name="workbench_delta_format">%1$+.1f Hz</string>
+    <string name="workbench_band_lock">バンドロック</string>
+    <string name="workbench_band_lock_desc">モードジャンプを防ぐため±%1$.0f Hz以内のラグ倍音を分離</string>
+    <string name="workbench_mic_listen">マイク集音</string>
+    <string name="workbench_mic_stop">集音停止</string>
+    <string name="workbench_tap_sample">ラグ #%1$d を叩く</string>
+    <string name="workbench_next_star_lug">次のスターラグ #%1$d</string>
+    <string name="workbench_clear_lugs">ラグをクリア</string>
+    <string name="workbench_lug_locked">ロック ±0.5 Hz</string>
+    <string name="workbench_lug_tighten">ボルトを締める</string>
+    <string name="workbench_lug_loosen">ボルトを緩める</string>
+    <string name="workbench_lug_unmeasured">フープ近くのラグ #%1$d を叩く</string>
+    <string name="workbench_permission_rationale">マイクアクセスは、音声を保存することなく、デバイスメモリ内でリアルタイムFFTおよびゲーツェル・ピッチ検出を実行します。</string>
+    <string name="workbench_grant_mic">マイクを許可</string>
+    <string name="workbench_manual_hz_title">ラグ #%1$d のピッチを設定</string>
+    <string name="workbench_manual_hz_hint">測定Hz</string>
+    <string name="workbench_apply">適用</string>
+    <string name="workbench_cancel">キャンセル</string>
+    <string name="workbench_step_star">スターを進める</string>
+
+    <string name="kit_matrix_title">スタジオキットバンク</string>
+    <string name="kit_add_kit">新規キット</string>
+    <string name="kit_pro_limit_notice">無料版には1つの完全な5ピースキットが含まれます。無制限のキットと会場バンクにはProにアップグレードしてください。</string>
+    <string name="kit_interval_matrix_title">打面 / 裏面ヘッド &amp; インターвалマトリックス</string>
+    <string name="kit_ratio_format">比率 %1$.2fx (%2$+.1f st)</string>
+    <string name="kit_interval_step_format">前からの間隔: %1$s (%2$+.1f st)</string>
+    <string name="kit_share_csv">CSVエクスポート</string>
+    <string name="kit_share_text">シート共有</string>
+    <string name="kit_export_pdf">ブランド付きPDFカード (Pro)</string>
+    <string name="kit_drift_log_title">ヘッド摩耗テンション変動ログ</string>
+    <string name="kit_add_drift_log">ヘッド変動を記録</string>
+    <string name="kit_drift_head_hint">ヘッドモデル (例: Coated Ambassador)</string>
+    <string name="kit_drift_notes_hint">セッションメモ (会場、ミュート)</string>
+    <string name="kit_new_name_hint">キット名 (例: Maple Jazz Club)</string>
+    <string name="kit_new_venue_hint">部屋 / 会場</string>
+    <string name="kit_delete_confirm_title">キットを削除しますか？</string>
+    <string name="kit_delete_confirm_body">%1$s と保存されたシェルチューニングをこのデバイスから削除しますか？</string>
+    <string name="kit_delete">削除</string>
+
+    <string name="ai_advisor_title">音響AIアドバイザー</string>
+    <string name="ai_advisor_subtitle">Gemini 2.5 Flash搭載のマルチモーダル・ヘッド＆スナッピー共鳴チューナー</string>
+    <string name="ai_genre_label">ターゲットジャンル</string>
+    <string name="ai_pick_photo">ヘッド写真を追加</string>
+    <string name="ai_clear_photo">写真を削除</string>
+    <string name="ai_photo_attached">ヘッド写真が添付されました</string>
+    <string name="ai_problem_hint">倍音、スナッピーの共振、部屋の問題を説明 (任意)</string>
+    <string name="ai_analyze_cta">キットを分析してHzを提案</string>
+    <string name="ai_analyzing">シェルの共鳴を分析中…</string>
+    <string name="ai_apply_targets">目標をキットに適用</string>
+    <string name="ai_applied_toast">AI目標をアクティブキットに適用しました</string>
+    <string name="ai_pro_gate_title">Pro機能: AIヘッドアドバイザー</string>
+    <string name="ai_pro_gate_desc">Gemini 2.5 Flashの写真診断、共振分離のヒント、ジャンル別の目標プリセットのロックを解除します。</string>
+    <string name="ai_unlock_pro">Proプランを見る</string>
+
+    <string name="settings_title">Pro、同期 &amp; ハードウェア</string>
+    <string name="pro_status_active">LugTone Pro 有効</string>
+    <string name="pro_status_free">無料版 · オフラインイコライザー</string>
+    <string name="pro_plan_monthly">月額 · 3.99ドル/月</string>
+    <string name="pro_plan_yearly">年額 · 24.99ドル/年 (最得)</string>
+    <string name="pro_plan_lifetime">永続アンロック · 49.99ドル</string>
+    <string name="pro_restore_purchases">購入を復元</string>
+    <string name="pro_pending_notice">Google Playの確認を待っています。</string>
+    <string name="pro_debug_preview_title">Proプレビューをテスト (オフラインQA)</string>
+    <string name="pro_debug_preview_desc">Playビリングなしでオフラインテスト用にPro権限をローカルでシミュレートします。</string>
+
+    <string name="sync_title">クラウドキットボルト (Pro)</string>
+    <string name="sync_sign_in_google">Googleでサインイン</string>
+    <string name="sync_sign_out">サインアウト</string>
+    <string name="sync_now">今すぐボルトを同期</string>
+    <string name="sync_signed_in_as">%1$s としてサインイン中</string>
+    <string name="sync_offline_ready">オプショナルクラウドバックアップ · ローカルデータは常にオフラインで動作</string>
+
+    <string name="prefs_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="prefs_dynamic_color_desc">陽極酸化カッパー＆メイプルの代わりに壁紙パレットを使用</string>
+    <string name="prefs_haptic_lock">精密ハプティックロックパルス</string>
+    <string name="prefs_haptic_lock_desc">ラグが目標の±0.5 Hzに達したときに振動</string>
+    <string name="prefs_a4_reference">A4ピッチ基準: %1$d Hz</string>
+    <string name="prefs_export_json">JSONバックアップをエクスポート</string>
+    <string name="prefs_import_json">JSONバックアップをインポート</string>
+    <string name="prefs_privacy_policy">プライバシーポリシー</string>
+    <string name="prefs_privacy_summary">マイクDSPは揮発性メモリ内で厳格に動作します。音声の保存なし、広告なし。</string>
+</resources>

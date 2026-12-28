@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LugTone</string>
+    <string name="nav_workbench">工作台</string>
+    <string name="nav_kit_matrix">鼓组库</string>
+    <string name="nav_ai_advisor">AI 顾问</string>
+    <string name="nav_settings">设置</string>
+
+    <string name="shortcut_snare_short">沙包/军鼓</string>
+    <string name="shortcut_snare_long">调整军鼓鼓皮</string>
+    <string name="shortcut_tom_short">通鼓</string>
+    <string name="shortcut_tom_long">调整悬挂与落地通鼓</string>
+    <string name="shortcut_kick_short">底鼓</string>
+    <string name="shortcut_kick_long">调整底鼓</string>
+
+    <string name="widget_description">活动鼓组音高目标与螺丝张力平衡遥测</string>
+    <string name="widget_title_format">%1$s · %2$s</string>
+    <string name="widget_balanced">螺丝张力平衡</string>
+    <string name="widget_needs_torque">检查张力差</string>
+    <string name="widget_open_tuner">打开工作台</string>
+
+    <string name="mode_batter">击打面</string>
+    <string name="mode_resonant">共振面</string>
+    <string name="lugs_count_label">%1$d 个螺丝</string>
+    <string name="diameter_inches_format">%1$d\"</string>
+
+    <string name="workbench_target_label">目标</string>
+    <string name="workbench_fundamental_label">中心 (0,1)</string>
+    <string name="workbench_edge_mode_label">螺丝边缘 (1,1)</string>
+    <string name="workbench_spread_label">离散度</string>
+    <string name="workbench_hz_format">%1$.1f Hz</string>
+    <string name="workbench_delta_format">%1$+.1f Hz</string>
+    <string name="workbench_band_lock">频段锁定</string>
+    <string name="workbench_band_lock_desc">在 ±%1$.0f Hz 内隔离螺丝泛音以防止频率跳跃</string>
+    <string name="workbench_mic_listen">监听麦克风</string>
+    <string name="workbench_mic_stop">停止麦克风</string>
+    <string name="workbench_tap_sample">敲击螺丝 #%1$d</string>
+    <string name="workbench_next_star_lug">下一对角螺丝 #%1$d</string>
+    <string name="workbench_clear_lugs">清除螺丝</string>
+    <string name="workbench_lug_locked">锁定 ±0.5 Hz</string>
+    <string name="workbench_lug_tighten">拧紧拉杆</string>
+    <string name="workbench_lug_loosen">放松拉杆</string>
+    <string name="workbench_lug_unmeasured">在压圈附近敲击螺丝 #%1$d</string>
+    <string name="workbench_permission_rationale">麦克风权限用于设备内存中的实时 FFT 与戈策尔音高检测，绝不保存音频。</string>
+    <string name="workbench_grant_mic">允许麦克风</string>
+    <string name="workbench_manual_hz_title">设置螺丝 #%1$d 音高</string>
+    <string name="workbench_manual_hz_hint">测得的 Hz</string>
+    <string name="workbench_apply">应用</string>
+    <string name="workbench_cancel">取消</string>
+    <string name="workbench_step_star">推进交叉步</string>
+
+    <string name="kit_matrix_title">录音室鼓组库</string>
+    <string name="kit_add_kit">新建鼓组</string>
+    <string name="kit_pro_limit_notice">免费版包含 1 套完整的 5 件套鼓组。升级至 Pro 版可享无限鼓组与场馆库。</string>
+    <string name="kit_interval_matrix_title">击打/共振面 &amp; 音程矩阵</string>
+    <string name="kit_ratio_format">比例 %1$.2fx (%2$+.1f st)</string>
+    <string name="kit_interval_step_format">与前一个音程: %1$s (%2$+.1f st)</string>
+    <string name="kit_share_csv">导出 CSV</string>
+    <string name="kit_share_text">分享表格</string>
+    <string name="kit_export_pdf">品牌化 PDF 调音卡 (Pro)</string>
+    <string name="kit_drift_log_title">鼓皮张力衰减日志</string>
+    <string name="kit_add_drift_log">记录鼓皮漂移</string>
+    <string name="kit_drift_head_hint">鼓皮型号 (例如 Coated Ambassador)</string>
+    <string name="kit_drift_notes_hint">排练备注 (场馆、消音垫)</string>
+    <string name="kit_new_name_hint">鼓组名称 (例如 Maple Jazz Club)</string>
+    <string name="kit_new_venue_hint">房间 / 场馆</string>
+    <string name="kit_delete_confirm_title">删除鼓组？</string>
+    <string name="kit_delete_confirm_body">从该设备中移除 %1$s 及其保存的共鸣音调？</string>
+    <string name="kit_delete">删除</string>
+
+    <string name="ai_advisor_title">声学 AI 顾问</string>
+    <string name="ai_advisor_subtitle">由 Gemini 2.5 Flash 驱动的多模态鼓皮与杂音调音器</string>
+    <string name="ai_genre_label">目标风格</string>
+    <string name="ai_pick_photo">添加鼓皮照片</string>
+    <string name="ai_clear_photo">移除照片</string>
+    <string name="ai_photo_attached">已附加鼓皮照片</string>
+    <string name="ai_problem_hint">描述泛音、沙带杂音或房间问题 (可选)</string>
+    <string name="ai_analyze_cta">分析鼓腔并建议 Hz</string>
+    <string name="ai_analyzing">正在分析鼓腔共鸣…</string>
+    <string name="ai_apply_targets">将目标应用至鼓组</string>
+    <string name="ai_applied_toast">已将 AI 目标应用至当前鼓组</string>
+    <string name="ai_pro_gate_title">Pro 功能：AI 鼓皮顾问</string>
+    <string name="ai_pro_gate_desc">解锁 Gemini 2.5 Flash 照片诊断、杂音消除提示及即时风格目标推荐。</string>
+    <string name="ai_unlock_pro">查看 Pro 方案</string>
+
+    <string name="settings_title">Pro、同步与硬件</string>
+    <string name="pro_status_active">LugTone Pro 已激活</string>
+    <string name="pro_status_free">免费版 · 离线均衡器</string>
+    <string name="pro_plan_monthly">包月 · $3.99/月</string>
+    <string name="pro_plan_yearly">包年 · $24.99/年 (超值)</string>
+    <string name="pro_plan_lifetime">永久买断 · $49.99</string>
+    <string name="pro_restore_purchases">恢复购买</string>
+    <string name="pro_pending_notice">购买正在等待 Google Play 确认。</string>
+    <string name="pro_debug_preview_title">测试 Pro 预览 (离线 QA)</string>
+    <string name="pro_debug_preview_desc">在本地模拟 Pro 权益，无需 Google Play 计费即可离线测试。</string>
+
+    <string name="sync_title">云端鼓组库 (Pro)</string>
+    <string name="sync_sign_in_google">使用 Google 账号登录</string>
+    <string name="sync_sign_out">退出登录</string>
+    <string name="sync_now">立即同步云端库</string>
+    <string name="sync_signed_in_as">已登录为 %1$s</string>
+    <string name="sync_offline_ready">可选云端备份 · 本地数据始终离线可用</string>
+
+    <string name="prefs_dynamic_color">Material You 动态色彩</string>
+    <string name="prefs_dynamic_color_desc">使用壁纸色调替代阳极氧化铜与枫木色</string>
+    <string name="prefs_haptic_lock">精密触觉锁定脉冲</string>
+    <string name="prefs_haptic_lock_desc">当螺丝达到目标 ±0.5 Hz 时震动</string>
+    <string name="prefs_a4_reference">A4 音高基准: %1$d Hz</string>
+    <string name="prefs_export_json">导出 JSON 备份</string>
+    <string name="prefs_import_json">导入 JSON 备份</string>
+    <string name="prefs_privacy_policy">隐私政策</string>
+    <string name="prefs_privacy_summary">麦克风 DSP 严格在易失性内存中运行。零音频存储，零广告。</string>
+</resources>

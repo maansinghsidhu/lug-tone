@@ -1,0 +1,1 @@
+v1.0.0: Erste kommerzielle Veröffentlichung mit 4- bis 12-Schrauben-Radial-Fell-Workbench, transient-gefiltertem Bessel-DSP, Stern-Muster-Drehmomentführer, ±0,5 Hz haptischem Einrastimpuls, Studio-Kit-Bank und optionalem Pro KI-Berater & Cloud-Tresor.

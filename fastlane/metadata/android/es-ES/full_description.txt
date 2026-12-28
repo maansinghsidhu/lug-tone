@@ -1,0 +1,17 @@
+LugTone es un banco de trabajo radial de precisión y un banco de memoria de kits de estudio diseñado para bateristas y técnicos que buscan un equilibrio acústico rápido y repetible sin anuncios ni bloqueos.
+
+CARACTERÍSTICAS PRINCIPALES (NIVEL GRATUITO 100% OFFLINE)
+• Banco radial de mapas de tirantes: Radar poligonal interactivo de 4, 6, 8, 10 y 12 tirantes que grafica Hz en tiempo real frente al anillo objetivo.
+• DSP Bessel con puerta transitoria: Separa la fundamental central (0,1) del tono de borde (1,1) en una banda bloqueada para evitar saltos de modo.
+• Guía de torque en estrella: Flechas animadas de apriete cruzado para asentar el parche uniformemente.
+• Pulso háptico de precisión: Confirmación táctil instantánea al entrar en ±0.5 Hz del objetivo.
+• Banco de kits de estudio e intervalos: Guarda objetivos de golpeador y resonante con proporciones en tiempo real, accesos directos y widget.
+• Compartir tarjetas de afinación en CSV y texto.
+
+LUGTONE PRO (ACTUALIZACIÓN OPCIONAL)
+• Asesor acústico IA (Gemini 2.5 Flash): Analiza fotos de parches y Hz para sugerir objetivos por género y eliminar zumbidos.
+• Kits ilimitados y registro de deriva de tensión.
+• Tarjeta de afinación PDF con marca y bóveda en la nube.
+
+PRIVACY & ZERO ADS
+El DSP de micrófono funciona estrictamente en memoria volátil. Sin anuncios ni registros obligatorios.

@@ -1,0 +1,1 @@
+v1.0.0: Lanzamiento inicial con banco de tirantes radial de 4 a 12 puntos, DSP Bessel con puerta transitoria, guía de torque en estrella, pulso háptico ±0.5 Hz, banco de kits de estudio y asesor IA opcional con bóveda en la nube.

@@ -1,0 +1,17 @@
+LugTone è un accordatore radiale di precisione per pelli di batteria e banca dati per studio, progettato per batteristi e tecnici del suono che desiderano un bilanciamento acustico rapido e ripetibile senza blocchi di prova o pubblicità.
+
+CARATTERISTICHE PRINCIPALI (VERSIONE GRATUITA 100% OFFLINE)
+• Banco di lavoro radiale mappa tiranti: Radar poligonale interattivo a 4, 6, 8, 10 e 12 tiranti che traccia gli Hz in tempo reale per ciascun tirante rispetto all'anello di intonazione desiderato.
+• DSP in modo Bessel con gate dei transienti: Separa il fondamentale centrale della membrana circolare (0,1) dall'intonazione sul bordo del tirante (1,1) all'interno di una banda di frequenza bloccata dall'utente, prevenendo salti di modo vicino ai tiranti.
+• Sequenza di serraggio guidata a stella: Frecce animate mostrano esattamente il prossimo tirante da regolare per distribuire uniformemente la tensione della pelle.
+• Impulso aptico di blocco di precisione: Conferma tattile nitida non appena un tirante entra nel range di +/- 0,5 Hz della frequenza obiettivo.
+• Bank kit da studio & intervalli musicali: Salva obiettivi battente e risonante per rullante, cassa e tom con rapporti in tempo reale e spaziatura degli intervalli musicali, oltre a scorciatoie di avvio rapido e widget per la schermata iniziale.
+• Condivisione scheda di accordatura in testo semplice e CSV: Invia schede di accordatura pulite a tecnici di palco e ingegneri.
+
+LUGTONE PRO (AGGIORNAMENTO OPZIONALE)
+• Consulente acustico IA (Gemini 2.5 Flash): Analizza le foto delle pelli e gli Hz misurati del fusto per suggerire obiettivi battente/risonante specifici per genere ed eliminare il fastidioso ronzio della cordiera.
+• Kit illimitati & log di deriva della tensione: Memorizza più kit di locali e traccia la deriva di intonazione dell'usura delle pelli nel tempo.
+• Scheda di accordatura PDF brandizzata & Caveau kit cloud: Esporta schede PDF da studio e sincronizza opzionalmente tra i dispositivi.
+
+PRIVACY E ZERO PUBBLICITÀ
+Il DSP del microfono in tempo reale gira rigorosamente nella memoria volatile. L'audio non viene mai registrato o caricato. Zero pubblicità, zero accessi obbligatori.

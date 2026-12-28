@@ -1,0 +1,1 @@
+v1.0.0: 4 ila 12 kulakçıklı Radyal Davul Derisi Çalışma Tezgahı, geçişli kapılı Bessel DSP, yıldız desen tork kılavuzu, +/-0.5 Hz dokunsal kilit darbesi, Stüdyo Kiti Bankası ve isteğe bağlı Pro Yapay Zeka Danışmanı ve Bulut Kasası ile ilk ticari sürüm.

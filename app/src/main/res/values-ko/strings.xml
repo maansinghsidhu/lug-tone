@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LugTone</string>
+    <string name="nav_workbench">작업대</string>
+    <string name="nav_kit_matrix">키트 뱅크</string>
+    <string name="nav_ai_advisor">AI 어드바이저</string>
+    <string name="nav_settings">설정</string>
+
+    <string name="shortcut_snare_short">스네어</string>
+    <string name="shortcut_snare_long">스네어 드럼헤드 조율</string>
+    <string name="shortcut_tom_short">탐</string>
+    <string name="shortcut_tom_long">랙 및 플로어 탐 조율</string>
+    <string name="shortcut_kick_short">킥</string>
+    <string name="shortcut_kick_long">킥 드럼 조율</string>
+
+    <string name="widget_description">활성 드럼 키트 피치 목표 및 러그 밸런스 텔레메트리</string>
+    <string name="widget_title_format">%1$s · %2$s</string>
+    <string name="widget_balanced">러그 밸런스 일치</string>
+    <string name="widget_needs_torque">러그 편차 확인</string>
+    <string name="widget_open_tuner">작업대 열기</string>
+
+    <string name="mode_batter">배터</string>
+    <string name="mode_resonant">레조넌트</string>
+    <string name="lugs_count_label">러그 %1$d개</string>
+    <string name="diameter_inches_format">%1$d\"</string>
+
+    <string name="workbench_target_label">목표</string>
+    <string name="workbench_fundamental_label">중앙 (0,1)</string>
+    <string name="workbench_edge_mode_label">러그 엣지 (1,1)</string>
+    <string name="workbench_spread_label">편차</string>
+    <string name="workbench_hz_format">%1$.1f Hz</string>
+    <string name="workbench_delta_format">%1$+.1f Hz</string>
+    <string name="workbench_band_lock">대역 잠금</string>
+    <string name="workbench_band_lock_desc">모드 튀는 현상을 방지하기 위해 ±%1$.0f Hz 내에서 러그 오버톤 격리</string>
+    <string name="workbench_mic_listen">마이크 듣기</string>
+    <string name="workbench_mic_stop">마이크 중지</string>
+    <string name="workbench_tap_sample">러그 #%1$d 타격</string>
+    <string name="workbench_next_star_lug">다음 스타 러그 #%1$d</string>
+    <string name="workbench_clear_lugs">러그 초기화</string>
+    <string name="workbench_lug_locked">±0.5 Hz 잠김</string>
+    <string name="workbench_lug_tighten">텐션로드 조이기</string>
+    <string name="workbench_lug_loosen">텐션로드 풀기</string>
+    <string name="workbench_lug_unmeasured">림 근처 러그 #%1$d 타격</string>
+    <string name="workbench_permission_rationale">마이크 접근 권한은 오디오를 저장하지 않고 기기 메모리에서 실시간 FFT 및 고르첼 피치 감지를 구동합니다.</string>
+    <string name="workbench_grant_mic">마이크 허용</string>
+    <string name="workbench_manual_hz_title">러그 #%1$d 피치 설정</string>
+    <string name="workbench_manual_hz_hint">측정된 Hz</string>
+    <string name="workbench_apply">적용</string>
+    <string name="workbench_cancel">취소</string>
+    <string name="workbench_step_star">스타 다음단계</string>
+
+    <string name="kit_matrix_title">스튜디오 키트 뱅크</string>
+    <string name="kit_add_kit">새 키트</string>
+    <string name="kit_pro_limit_notice">무료 티어는 5기스어 1개 풀 키트를 포함합니다. 무제한 키트 및 장소 뱅크를 위해 Pro로 업그레이드하세요.</string>
+    <string name="kit_interval_matrix_title">배터 / 레조넌트 &amp; 인터벌 매트릭스</string>
+    <string name="kit_ratio_format">비율 %1$.2fx (%2$+.1f st)</string>
+    <string name="kit_interval_step_format">이전과의 간격: %1$s (%2$+.1f st)</string>
+    <string name="kit_share_csv">CSV 내보내기</string>
+    <string name="kit_share_text">시트 공유</string>
+    <string name="kit_export_pdf">브랜드 PDF 카드 (Pro)</string>
+    <string name="kit_drift_log_title">헤드 마모 장력 편차 로그</string>
+    <string name="kit_add_drift_log">헤드 편차 기록</string>
+    <string name="kit_drift_head_hint">헤드 모델 (예: Coated Ambassador)</string>
+    <string name="kit_drift_notes_hint">세션 노트 (장소, 뮤트)</string>
+    <string name="kit_new_name_hint">키트 이름 (예: Maple Jazz Club)</string>
+    <string name="kit_new_venue_hint">룸 / 장소</string>
+    <string name="kit_delete_confirm_title">키트를 삭제할까요?</string>
+    <string name="kit_delete_confirm_body">%1$s 및 저장된 쉘 튜닝을 이 기기에서 삭제하시겠습니까?</string>
+    <string name="kit_delete">삭제</string>
+
+    <string name="ai_advisor_title">어쿠스틱 AI 어드바이저</string>
+    <string name="ai_advisor_subtitle">Gemini 2.5 Flash 기반 멀티모달 드럼헤드 및 공명 버즈 튜너</string>
+    <string name="ai_genre_label">목표 장르</string>
+    <string name="ai_pick_photo">헤드 사진 첨부</string>
+    <string name="ai_clear_photo">사진 제거</string>
+    <string name="ai_photo_attached">드럼헤드 사진 첨부됨</string>
+    <string name="ai_problem_hint">링 오버톤, 스네어 버즈 또는 룸 문제 설명 (선택사항)</string>
+    <string name="ai_analyze_cta">키트 분석 및 Hz 추천</string>
+    <string name="ai_analyzing">쉘 공명 분석 중…</string>
+    <string name="ai_apply_targets">키트에 목표 적용</string>
+    <string name="ai_applied_toast">활성 키트에 AI 목표가 적용되었습니다</string>
+    <string name="ai_pro_gate_title">Pro 기능: AI 드럼헤드 어드바이저</string>
+    <string name="ai_pro_gate_desc">Gemini 2.5 Flash 사진 진단, 버즈 격리 팁, 즉관적인 장르별 목표 처방을 잠금 해제하세요.</string>
+    <string name="ai_unlock_pro">Pro 플랜 보기</string>
+
+    <string name="settings_title">Pro, 동기화 및 하드웨어</string>
+    <string name="pro_status_active">LugTone Pro 활성화됨</string>
+    <string name="pro_status_free">무료 티어 · 오프라인 이퀄라이저</string>
+    <string name="pro_plan_monthly">월간 · $3.99/월</string>
+    <string name="pro_plan_yearly">연간 · $24.99/년 (최고 가성비)</string>
+    <string name="pro_plan_lifetime">평생 이용권 · $49.99</string>
+    <string name="pro_restore_purchases">구매 복원</string>
+    <string name="pro_pending_notice">Google Play 확인 대기 중입니다.</string>
+    <string name="pro_debug_preview_title">Pro 미리보기 테스트 (오프라인 QA)</string>
+    <string name="pro_debug_preview_desc">Play Billing 없이 로컬에서 Pro 혜택을 시뮬레이션합니다.</string>
+
+    <string name="sync_title">클라우드 키트 볼트 (Pro)</string>
+    <string name="sync_sign_in_google">Google로 로그인</string>
+    <string name="sync_sign_out">로그아웃</string>
+    <string name="sync_now">지금 볼트 동기화</string>
+    <string name="sync_signed_in_as">%1$s 계정으로 로그인됨</string>
+    <string name="sync_offline_ready">선택적 클라우드 백업 · 로컬 데이터는 항상 오프라인 작동</string>
+
+    <string name="prefs_dynamic_color">Material You 다이나믹 컬러</string>
+    <string name="prefs_dynamic_color_desc">아노다이즈드 커퍼 &amp; 메이플 대신 배경화면 팔레트 사용</string>
+    <string name="prefs_haptic_lock">정밀 햅틱 잠금 진동</string>
+    <string name="prefs_haptic_lock_desc">러그가 목표 ±0.5 Hz에 도달하면 진동</string>
+    <string name="prefs_a4_reference">A4 피치 기준: %1$d Hz</string>
+    <string name="prefs_export_json">JSON 백업 내보내기</string>
+    <string name="prefs_import_json">JSON 백업 가져오기</string>
+    <string name="prefs_privacy_policy">개인정보 처리방침</string>
+    <string name="prefs_privacy_summary">마이크 DSP는 휘발성 메모리에서만 엄격히 실행됩니다. 오디오 저장 없음, 광고 없음.</string>
+</resources>

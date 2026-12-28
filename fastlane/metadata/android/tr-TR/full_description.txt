@@ -1,0 +1,17 @@
+LugTone, deneme kilitleri veya reklamlar olmadan hızlı ve tekrarlanabilir akustik denge isteyen davulcular ve davul teknisyenleri için üretilmiş hassas bir radyal davul derisi akortçusu ve stüdyo kiti hafıza bankasıdır.
+
+TEMEL ÖZELLİKLER (%100 ÇEVRİMDIŞI ÜCRETSİZ KATMAN)
+• Radyal Davul Derisi Kulakçık Haritası Çalışma Tezgahı: Hedef perde halkanıza karşı germe pimi başına canlı Hz\'leri çizen interaktif 4, 6, 8, 10 ve 12 kulakçıklı çokgen radar.
+• Geçişli Kapılı Bessel Modu DSP: Kullanıcı kilitli bir frekans bandı içinde dairesel membran (0,1) merkez temelini kulakçık kenarı (1,1) perdesinden ayırır - gergi pimleri yakınında mod atlamasını durdurur.
+• Rehberli Yıldız Desenli Tork Dizisi: Animasyonlu çapraz davul derisi tork okları, kafa oturma yerini eşit şekilde dengelemek için tam sonraki gergi pimini gösterir.
+• Hassas Dokunsal Kilit Darbesi: Bir kulakçık hedef frekansınızın +/- 0,5 Hz\'ine girdiği anda net dokunsal onay.
+• Stüdyo Kiti Bankası ve Müzikal Aralıklar: Gerçek zamanlı oran ve müzikal aralık aralığı ile Snare, Kick ve Tom batter/resonant hedeflerini kaydedin, ayrıca hızlı başlatma kısayolları ve ana ekran widget\'ı.
+• Düz Metin ve CSV Akort Sayfası Paylaşımı: Sahne teknisyenlerine ve mühendislerine temiz akort kartları gönderin.
+
+LUGTONE PRO (İSTEĞE BAĞLI YÜKSELTME)
+• Akustik Yapay Zeka Danışmanı (Gemini 2.5 Flash): Tür spesifik batter/resonant hedeflerini önermek ve sempatik snare vızıltısını ortadan kaldırmak için davul derisi fotoğraflarını ve ölçülen kabuk Hz\'lerini analiz edin.
+• Sınırsız Kitler ve Deri Aşınma Gerginlik Kayıtları: Birden fazla mekan kiti saklayın ve zaman içinde kafa aşınma perde kaymasını takip edin.
+• Markalı PDF Akort Kartı ve Bulut Kit Kasası: Stüdyo PDF kartlarını dışa aktarın ve isteğe bağlı olarak cihazlar arasında senkronize edin.
+
+GİZLİLİK VE SIFIR REKLAM
+Canlı mikrofon DSP\'si uçucu bellekte katı bir şekilde çalışır. Ses asla kaydedilmez veya yüklenmez. Sıfır reklam, sıfır zorunlu oturum açma.

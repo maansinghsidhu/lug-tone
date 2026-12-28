@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LugTone</string>
+    <string name="nav_workbench">वर्कबेंच</string>
+    <string name="nav_kit_matrix">किट बैंक</string>
+    <string name="nav_ai_advisor">AI एडवाइज़र</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <string name="shortcut_snare_short">स्नेयर</string>
+    <string name="shortcut_snare_long">स्नेयर ड्रमहेड ट्यून करें</string>
+    <string name="shortcut_tom_short">टॉम</string>
+    <string name="shortcut_tom_long">रैक और फ्लोर टॉम ट्यून करें</string>
+    <string name="shortcut_kick_short">किक</string>
+    <string name="shortcut_kick_long">किक ड्रम ट्यून करें</string>
+
+    <string name="widget_description">सक्रिय ड्रम किट पिच लक्ष्य और लग बैलेंस टेलीमेट्री</string>
+    <string name="widget_title_format">%1$s · %2$s</string>
+    <string name="widget_balanced">लग संतुलित हैं</string>
+    <string name="widget_needs_torque">लग स्प्रेड जांचें</string>
+    <string name="widget_open_tuner">वर्कबेंच खोलें</string>
+
+    <string name="mode_batter">बैटरी</string>
+    <string name="mode_resonant">रेज़ोनेंट</string>
+    <string name="lugs_count_label">%1$d लग्स</string>
+    <string name="diameter_inches_format">%1$d\"</string>
+
+    <string name="workbench_target_label">लक्ष्य</string>
+    <string name="workbench_fundamental_label">केंद्र (0,1)</string>
+    <string name="workbench_edge_mode_label">लग किनारा (1,1)</string>
+    <string name="workbench_spread_label">स्प्रेड</string>
+    <string name="workbench_hz_format">%1$.1f Hz</string>
+    <string name="workbench_delta_format">%1$+.1f Hz</string>
+    <string name="workbench_band_lock">बैंड लॉक</string>
+    <string name="workbench_band_lock_desc">मोड जंपिंग रोकने के लिए ±%1$.0f Hz के भीतर लग ओवरटोन को अलग करता है</string>
+    <string name="workbench_mic_listen">माइक सुनें</string>
+    <string name="workbench_mic_stop">माइक बंद करें</string>
+    <string name="workbench_tap_sample">लग #%1$d पर प्रहार करें</string>
+    <string name="workbench_next_star_lug">अगला स्टार लग #%1$d</string>
+    <string name="workbench_clear_lugs">लग साफ़ करें</string>
+    <string name="workbench_lug_locked">±0.5 Hz लॉक</string>
+    <string name="workbench_lug_tighten">रॉड कसें</string>
+    <string name="workbench_lug_loosen">रॉड ढीला करें</string>
+    <string name="workbench_lug_unmeasured">रिम के पास लग #%1$d टैप करें</string>
+    <string name="workbench_permission_rationale">माइक्रोफ़ोन एक्सेस ऑडियो सहेजे बिना डिवाइस मेमोरी में रीयल-टाइम FFT और गोट्ज़ेल पिच डिटेक्शन को शक्ति प्रदान करता है।</string>
+    <string name="workbench_grant_mic">माइक अनुमति दें</string>
+    <string name="workbench_manual_hz_title">लग #%1$d पिच सेट करें</string>
+    <string name="workbench_manual_hz_hint">मापा गया Hz</string>
+    <string name="workbench_apply">लागू करें</string>
+    <string name="workbench_cancel">रद्द करें</string>
+    <string name="workbench_step_star">स्टार आगे बढ़ाएं</string>
+
+    <string name="kit_matrix_title">स्टूडियो किट बैंक</string>
+    <string name="kit_add_kit">नई किट</string>
+    <string name="kit_pro_limit_notice">फ्री टियर में 1 पूर्ण 5-पीस किट शामिल है। असीमित किट और वेन्यू बैंक के लिए प्रो में अपग्रेड करें।</string>
+    <string name="kit_interval_matrix_title">बैटरी / रेज़ोनेंट &amp; अंतराल मैट्रिक्स</string>
+    <string name="kit_ratio_format">अनुपात %1$.2fx (%2$+.1f st)</string>
+    <string name="kit_interval_step_format">पिछला अंतराल: %1$s (%2$+.1f st)</string>
+    <string name="kit_share_csv">CSV निर्यात करें</string>
+    <string name="kit_share_text">शीट साझा करें</string>
+    <string name="kit_export_pdf">ब्रांडेड PDF कार्ड (प्रो)</string>
+    <string name="kit_drift_log_title">हेड-वेयर टेंशन ड्रिफ्ट लॉग</string>
+    <string name="kit_add_drift_log">हेड ड्रिफ्ट लॉग करें</string>
+    <string name="kit_drift_head_hint">हेड मॉडल (उदा. Coated Ambassador)</string>
+    <string name="kit_drift_notes_hint">सत्र नोट्स (वेन्यू, डैम्पर)</string>
+    <string name="kit_new_name_hint">किट का नाम (उदा. Maple Jazz Club)</string>
+    <string name="kit_new_venue_hint">कमरा / वेन्यू</string>
+    <string name="kit_delete_confirm_title">किट हटाएं?</string>
+    <string name="kit_delete_confirm_body">क्या इस डिवाइस से %1$s और इसकी सहेजी गई शेल ट्यूनिंग हटानी है?</string>
+    <string name="kit_delete">हटाएं</string>
+
+    <string name="ai_advisor_title">ध्वनि AI एडवाइज़र</string>
+    <string name="ai_advisor_subtitle">Gemini 2.5 Flash द्वारा संचालित मल्टीмодал ड्रमहेड और सिंपैथेटिक बज़ ट्यूनर</string>
+    <string name="ai_genre_label">लक्ष्य शैली</string>
+    <string name="ai_pick_photo">हेड फोटो संलग्न करें</string>
+    <string name="ai_clear_photo">फोटो हटाएं</string>
+    <string name="ai_photo_attached">ड्रमहेड फोटो संलग्न है</string>
+    <string name="ai_problem_hint">रिंग, स्नेयर बज़, या रूम समस्या का वर्णन करें (वैकल्पिक)</string>
+    <string name="ai_analyze_cta">किट का विश्लेषण करें और Hz सुझाएं</string>
+    <string name="ai_analyzing">शेल रेजोनेंस का विश्लेषण किया जा रहा है…</string>
+    <string name="ai_apply_targets">किट पर लक्ष्य लागू करें</string>
+    <string name="ai_applied_toast">सक्रिय किट पर AI लक्ष्य लागू किए गए</string>
+    <string name="ai_pro_gate_title">प्रो फ़ीचर: AI ड्रमहेड एडवाइज़र</string>
+    <string name="ai_pro_gate_desc">Gemini 2.5 Flash फोटो डायग्नोस्टिक्स, बज़ आइसोलेशन टिप्स और तत्काल शैली लक्ष्य नुस्खे अनलॉक करें।</string>
+    <string name="ai_unlock_pro">प्रो प्लान देखें</string>
+
+    <string name="settings_title">प्रो, सिंक और हार्डवेयर</string>
+    <string name="pro_status_active">LugTone प्रो सक्रिय है</string>
+    <string name="pro_status_free">फ्री टियर · ऑफ़लाइन इक्वलाइजिंग</string>
+    <string name="pro_plan_monthly">मासिक · $3.99/mo</string>
+    <string name="pro_plan_yearly">वार्षिक · $24.99/yr (सर्वोत्तम मूल्य)</string>
+    <string name="pro_plan_lifetime">आजीवन अनलॉक · $49.99</string>
+    <string name="pro_restore_purchases">खरीदारी पुनर्स्थापित करें</string>
+    <string name="pro_pending_notice">खरीदारी Google Play पुष्टिकरण की प्रतीक्षा कर रही है।</string>
+    <string name="pro_debug_preview_title">प्रो पूर्वावलोकन परीक्षण (ऑफ़लाइन QA)</string>
+    <string name="pro_debug_preview_desc">Play Billing के बिना ऑफ़लाइन परीक्षण के लिए स्थानीय रूप से प्रो हकदारी का अनुकरण करें।</string>
+
+    <string name="sync_title">क्लाउड किट वॉल्ट (प्रो)</string>
+    <string name="sync_sign_in_google">Google से साइन इन करें</string>
+    <string name="sync_sign_out">साइन आउट करें</string>
+    <string name="sync_now">वॉल्ट अभी सिंक करें</string>
+    <string name="sync_signed_in_as">%1$s के रूप में साइन इन हैं</string>
+    <string name="sync_offline_ready">वैकल्पिक क्लाउड बैकअप · स्थानीय डेटा हमेशा ऑफ़लाइन काम करता है</string>
+
+    <string name="prefs_dynamic_color">मटेरियल यू डायनेमिक कलर</string>
+    <string name="prefs_dynamic_color_desc">एनोडाइज्ड कॉपर और मेपल के बजाय वॉलपेपर पैलेट का उपयोग करें</string>
+    <string name="prefs_haptic_lock">सटीक हैप्टिक लॉक पल्स</string>
+    <string name="prefs_haptic_lock_desc">जब कोई लग लक्ष्य के ±0.5 Hz पर पहुंच जाए तो कंपन करें</string>
+    <string name="prefs_a4_reference">A4 पिच संदर्भ: %1$d Hz</string>
+    <string name="prefs_export_json">JSON बैकअप निर्यात करें</string>
+    <string name="prefs_import_json">JSON बैकअप आयात करें</string>
+    <string name="prefs_privacy_policy">गोपनीयता नीति</string>
+    <string name="prefs_privacy_summary">माइक्रोफ़ोन DSP कड़ाई से अस्थिर मेमोरी में चलता है। कोई ऑडियो संग्रहीत नहीं, कोई विज्ञापन नहीं।</string>
+</resources>

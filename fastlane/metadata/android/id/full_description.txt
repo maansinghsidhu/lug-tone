@@ -1,0 +1,17 @@
+LugTone adalah penala drumhead radial presisi dan bank memori kit studio yang dibuat untuk penabuh drum dan teknisi drum yang menginginkan keseimbangan akustik yang cepat dan berulang tanpa penguncian uji coba atau iklan.
+
+FITUR UTAMA (TINGKAT GRATIS 100% OFFLINE)
+• Meja Kerja Peta Lug Drumhead Radial: Radar poligon interaktif 4, 6, 8, 10, dan 12-lug yang memetakan Hz langsung per baut ketegangan terhadap cincin pitch target Anda.
+• DSP Mode Bessel Bergerbang Transien: Memisahkan fundamental pusat membran sirkular (0,1) dari pitch tepi lug (1,1) di dalam pita frekuensi yang dikunci pengguna—menghentikan lompatan mode di dekat baut ketegangan.
+• Urutan Torsi Pola Bintang Terpandu: Panah torsi lintas-drumhead animasi menunjukkan baut ketegangan berikutnya yang tepat untuk menyeimbangkan dudukan kepala secara merata.
+• Denyut Pengunci Haptik Presisi: Konfirmasi taktil yang tajam seketika lug memasuki +/- 0,5 Hz dari frekuensi target Anda.
+• Bank Kit Studio & Interval Musik: Simpan target batter/resonant Snare, Kick, dan Tom dengan rasio waktu nyata dan jarak interval musik, ditambah pintasan peluncuran cepat dan widget layar beranda.
+• Berbagi Lembar Penyetelan Teks & CSV: Kirim kartu penyetelan bersih ke teknisi panggung dan insinyur.
+
+LUGTONE PRO (PENINGKATAN OPSIONAL)
+• Penasihat AI Akustik (Gemini 2.5 Flash): Analisis foto drumhead dan Hz shell terukur untuk menyarankan target batter/resonant khusus genre dan menghilangkan dengung snare yang simpatik.
+• Kit Tak Terbatas & Catatan Pergeseran Ketegangan: Simpan beberapa kit venue dan lacak pergeseran pitch keausan kepala dari waktu ke waktu.
+• Kartu Penyetelan PDF Bermerek & Cloud Kit Vault: Ekspor kartu PDF studio dan opsional sinkronisasi lintas perangkat.
+
+PRIVASI & NOL IKLAN
+DSP mikrofon langsung berjalan ketat di memori volatil. Audio tidak pernah direkam atau diunggah. Nol iklan, nol login paksa.

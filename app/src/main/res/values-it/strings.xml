@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LugTone</string>
+    <string name="nav_workbench">Banco di lavoro</string>
+    <string name="nav_kit_matrix">Bank dei kit</string>
+    <string name="nav_ai_advisor">Consulente IA</string>
+    <string name="nav_settings">Impostazioni</string>
+
+    <string name="shortcut_snare_short">Rullante</string>
+    <string name="shortcut_snare_long">Accorda pelle del rullante</string>
+    <string name="shortcut_tom_short">Tom</string>
+    <string name="shortcut_tom_long">Accorda Tom rack e timpani</string>
+    <string name="shortcut_kick_short">Cassa</string>
+    <string name="shortcut_kick_long">Accorda grancassa</string>
+
+    <string name="widget_description">Obiettivi di intonazione attivi del set e telemetria tiranti</string>
+    <string name="widget_title_format">%1$s · %2$s</string>
+    <string name="widget_balanced">Tiranti bilanciati</string>
+    <string name="widget_needs_torque">Controlla tensione tiranti</string>
+    <string name="widget_open_tuner">Apri banco di lavoro</string>
+
+    <string name="mode_batter">Battente</string>
+    <string name="mode_resonant">Risonante</string>
+    <string name="lugs_count_label">%1$d tiranti</string>
+    <string name="diameter_inches_format">%1$d\"</string>
+
+    <string name="workbench_target_label">Obiettivo</string>
+    <string name="workbench_fundamental_label">Centro (0,1)</string>
+    <string name="workbench_edge_mode_label">Bordo tirante (1,1)</string>
+    <string name="workbench_spread_label">Scarto</string>
+    <string name="workbench_hz_format">%1$.1f Hz</string>
+    <string name="workbench_delta_format">%1$+.1f Hz</string>
+    <string name="workbench_band_lock">Blocco banda</string>
+    <string name="workbench_band_lock_desc">Isola l\'armonica del tirante entro ±%1$.0f Hz per evitare salti di modo</string>
+    <string name="workbench_mic_listen">Ascolta microfono</string>
+    <string name="workbench_mic_stop">Ferma microfono</string>
+    <string name="workbench_tap_sample">Colpisci tirante #%1$d</string>
+    <string name="workbench_next_star_lug">Prossimo tirante a stella #%1$d</string>
+    <string name="workbench_clear_lugs">Resetta tiranti</string>
+    <string name="workbench_lug_locked">Bloccato ±0,5 Hz</string>
+    <string name="workbench_lug_tighten">Avvita tirante</string>
+    <string name="workbench_lug_loosen">Allenta tirante</string>
+    <string name="workbench_lug_unmeasured">Colpisci tirante #%1$d vicino al cerchio</string>
+    <string name="workbench_permission_rationale">L\'accesso al microfono alimenta FFT in tempo reale e rilevamento Goertzel nella memoria del dispositivo senza salvare l\'audio.</string>
+    <string name="workbench_grant_mic">Consenti microfono</string>
+    <string name="workbench_manual_hz_title">Imposta intonazione tirante #%1$d</string>
+    <string name="workbench_manual_hz_hint">Hz misurati</string>
+    <string name="workbench_apply">Applica</string>
+    <string name="workbench_cancel">Annulla</string>
+    <string name="workbench_step_star">Avanza stella</string>
+
+    <string name="kit_matrix_title">Bank kit da studio</string>
+    <string name="kit_add_kit">Nuovo kit</string>
+    <string name="kit_pro_limit_notice">La versione gratuita include 1 kit completo da 5 pezzi. Passa a Pro per kit illimitati e banchi venue.</string>
+    <string name="kit_interval_matrix_title">Battente / Risonante &amp; Matrice intervalli</string>
+    <string name="kit_ratio_format">Rapporto %1$.2fx (%2$+.1f st)</string>
+    <string name="kit_interval_step_format">Intervallo dal prec.: %1$s (%2$+.1f st)</string>
+    <string name="kit_share_csv">Esporta CSV</string>
+    <string name="kit_share_text">Condividi tabella</string>
+    <string name="kit_export_pdf">Scheda PDF brandizzata (Pro)</string>
+    <string name="kit_drift_log_title">Registro deriva tensione usura pelli</string>
+    <string name="kit_add_drift_log">Registra deriva pelle</string>
+    <string name="kit_drift_head_hint">Modello pelle (es. Coated Ambassador)</string>
+    <string name="kit_drift_notes_hint">Note sessione (luogo, sordine)</string>
+    <string name="kit_new_name_hint">Nome kit (es. Maple Jazz Club)</string>
+    <string name="kit_new_venue_hint">Stanza / Locale</string>
+    <string name="kit_delete_confirm_title">Eliminare il kit?</string>
+    <string name="kit_delete_confirm_body">Rimuovere %1$s e le sue accordature fusto salvate da questo dispositivo?</string>
+    <string name="kit_delete">Elimina</string>
+
+    <string name="ai_advisor_title">Consulente acustico IA</string>
+    <string name="ai_advisor_subtitle">Tuner multimodale pelli &amp; risonanze timbriche con Gemini 2.5 Flash</string>
+    <string name="ai_genre_label">Genere di riferimento</string>
+    <string name="ai_pick_photo">Allega foto pelle</string>
+    <string name="ai_clear_photo">Rimuovi foto</string>
+    <string name="ai_photo_attached">Foto pelle allegata</string>
+    <string name="ai_problem_hint">Descrivi risonanza, fruscio cordiera o problema stanza (opzionale)</string>
+    <string name="ai_analyze_cta">Analizza kit &amp; suggerisci Hz</string>
+    <string name="ai_analyzing">Analisi risonanze fusto…</string>
+    <string name="ai_apply_targets">Applica obiettivi al kit</string>
+    <string name="ai_applied_toast">Obiettivi IA applicati al kit attivo</string>
+    <string name="ai_pro_gate_title">Funzione Pro: Consulente pelli IA</string>
+    <string name="ai_pro_gate_desc">Sblocca la diagnostica fotografica Gemini 2.5 Flash, consigli isolamento fruscio e preset per genere.</string>
+    <string name="ai_unlock_pro">Visualizza piani Pro</string>
+
+    <string name="settings_title">Pro, Sincronizzazione &amp; Hardware</string>
+    <string name="pro_status_active">LugTone Pro Attivo</string>
+    <string name="pro_status_free">Versione gratuita · Equalizzatore offline</string>
+    <string name="pro_plan_monthly">Mensile · 3,99 $/mese</string>
+    <string name="pro_plan_yearly">Annuale · 24,99 $/anno (Miglior valore)</string>
+    <string name="pro_plan_lifetime">Sblocco a vita · 49,99 $</string>
+    <string name="pro_restore_purchases">Ripristina acquisti</string>
+    <string name="pro_pending_notice">Acquisto in attesa di conferma da Google Play.</string>
+    <string name="pro_debug_preview_title">Test anteprima Pro (QA offline)</string>
+    <string name="pro_debug_preview_desc">Simula i privilegi Pro localmente per test offline senza Google Play Billing.</string>
+
+    <string name="sync_title">Caveau kit cloud (Pro)</string>
+    <string name="sync_sign_in_google">Accedi con Google</string>
+    <string name="sync_sign_out">Disconnetti</string>
+    <string name="sync_now">Sincronizza caveau ora</string>
+    <string name="sync_signed_in_as">Accesso effettuato come %1$s</string>
+    <string name="sync_offline_ready">Backup cloud opzionale · I dati locali funzionano sempre offline</string>
+
+    <string name="prefs_dynamic_color">Colori dinamici Material You</string>
+    <string name="prefs_dynamic_color_desc">Usa la palette dello sfondo invece di Rame anodizzato &amp; Acero</string>
+    <string name="prefs_haptic_lock">Impulso aptico di precisione</string>
+    <string name="prefs_haptic_lock_desc">Vibra quando un tirante raggiunge ±0,5 Hz dall'obiettivo</string>
+    <string name="prefs_a4_reference">Riferimento pitch A4: %1$d Hz</string>
+    <string name="prefs_export_json">Esporta backup JSON</string>
+    <string name="prefs_import_json">Importa backup JSON</string>
+    <string name="prefs_privacy_policy">Informativa sulla privacy</string>
+    <string name="prefs_privacy_summary">Il DSP del microfono gira rigorosamente in memoria volatile. Nessun audio salvato, zero pubblicità.</string>
+</resources>
