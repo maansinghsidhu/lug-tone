@@ -28,8 +28,8 @@ import com.northfield.lugtone.MainActivity
 import com.northfield.lugtone.R
 import com.northfield.lugtone.data.local.LugToneDatabase
 import com.northfield.lugtone.data.repository.KitRepository
-import kotlinx.coroutines.flow.first
 import java.util.Locale
+import kotlinx.coroutines.flow.first
 
 class LugToneGlanceWidget : GlanceAppWidget() {
 

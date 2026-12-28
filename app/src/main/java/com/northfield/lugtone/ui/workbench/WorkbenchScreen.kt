@@ -2,8 +2,6 @@
 
 package com.northfield.lugtone.ui.workbench
 
-import androidx.compose.ui.ExperimentalComposeUiApi
-
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -58,6 +56,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -170,8 +169,11 @@ fun WorkbenchScreen(
                 isListeningMic = state.isListeningMic,
                 activeLugNumber = star.activeLugIndex + 1,
                 onMicClick = {
-                    if (hasMicPermission) actions.onToggleMic(true)
-                    else permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                    if (hasMicPermission) {
+                        actions.onToggleMic(true)
+                    } else {
+                        permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                    }
                 },
                 onStrikeSample = actions.onStrikeSample,
             )

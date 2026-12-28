@@ -11,6 +11,7 @@ import com.northfield.lugtone.domain.model.HeadDriftLog
 import com.northfield.lugtone.domain.model.HeadSide
 import com.northfield.lugtone.domain.model.LugToneBackupPayload
 import com.northfield.lugtone.domain.model.ShellType
+import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -20,7 +21,6 @@ import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.nullable
 import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
-import java.util.UUID
 
 class KitRepository(private val dao: LugToneDao) {
 

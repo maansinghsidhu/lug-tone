@@ -2,8 +2,6 @@
 
 package com.northfield.lugtone.ui.kit
 
-import androidx.compose.ui.ExperimentalComposeUiApi
-
 import android.content.Context
 import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
@@ -47,6 +45,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -64,9 +63,9 @@ import com.northfield.lugtone.ui.KitMatrixActions
 import com.northfield.lugtone.ui.LugToneUiState
 import com.northfield.lugtone.ui.theme.TabularMonoMedium
 import com.northfield.lugtone.ui.theme.TabularMonoSmall
-import kotlinx.coroutines.launch
 import java.io.File
 import java.util.Locale
+import kotlinx.coroutines.launch
 
 @Composable
 fun KitMatrixScreen(

@@ -118,8 +118,11 @@ fun AiAdvisorScreen(
                 },
                 onClearPhoto = { photoUriString = null },
                 onRunAnalysis = {
-                    if (state.isPro) onAnalyzeKit(selectedGenre, problemNotes, decodedBitmap)
-                    else onNavigateToPro()
+                    if (state.isPro) {
+                        onAnalyzeKit(selectedGenre, problemNotes, decodedBitmap)
+                    } else {
+                        onNavigateToPro()
+                    }
                 },
             )
         }

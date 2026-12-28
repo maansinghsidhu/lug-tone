@@ -32,6 +32,7 @@ import com.northfield.lugtone.domain.tuning.DrumIntervalEngine
 import com.northfield.lugtone.domain.tuning.StarPatternSequencer
 import com.northfield.lugtone.domain.tuning.StarSequenceStatus
 import com.northfield.lugtone.ui.haptics.LugLockHaptics
+import java.io.File
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -39,7 +40,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.io.File
 
 data class LugToneUiState(
     val kits: List<DrumKit> = emptyList(),

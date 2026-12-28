@@ -9,11 +9,11 @@ import com.google.firebase.ai.type.content
 import com.northfield.lugtone.domain.model.DrumKit
 import com.northfield.lugtone.domain.model.GenrePreset
 import com.northfield.lugtone.domain.model.ShellType
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import java.util.Locale
 
 @Serializable
 data class ShellTargetRecommendation(
