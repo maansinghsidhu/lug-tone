@@ -1,0 +1,17 @@
+LugTone é uma bancada radial de precisão e banco de memória de kits de estúdio projetado para bateristas e técnicos que buscam equilíbrio acústico rápido sem anúncios.
+
+PRINCIPAIS RECURSOS (NÍVEL GRATUITO 100% OFFLINE)
+• Bancada radial de parafusos: Radar poligonal interativo de 4, 6, 8, 10 e 12 parafusos que plota Hz em tempo real contra o anel alvo.
+• DSP Bessel com porta transitória: Separa a fundamental central (0,1) do tom de borda (1,1) em banda bloqueada para evitar saltos de modo.
+• Guia de torque em estrela: Setas animadas de aperto cruzado para assentar a pele uniformemente.
+• Pulso háptico de precisão: Confirmação tátil instantânea ao entrar em ±0.5 Hz do alvo.
+• Banco de kits de estúdio e intervalos: Salva alvos de batedeira e ressonante com proporções em tempo real, atalhos e widget.
+• Compartilhamento de fichas de afinação em CSV e texto.
+
+LUGTONE PRO (ATUALIZAÇÃO OPCIONAL)
+• Assessor acústico de IA (Gemini 2.5 Flash): Analisa fotos de peles e Hz para sugerir alvos por gênero e eliminar ruídos.
+• Kits ilimitados e registro de desvio de tensão.
+• Ficha PDF com marca e cofre de kits na nuvem.
+
+PRIVACIDADE E SEM ANÚNCIOS
+A DSP do microfone roda estritamente em memória volátil. Sem anúncios ou logins obrigatórios.

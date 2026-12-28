@@ -1,0 +1,1 @@
+v1.0.0: Rilis komersial awal dengan Meja Kerja Drumhead Radial 4-hingga-12-lug, DSP Bessel bergerbang transien, panduan torsi pola bintang, denyut pengunci haptik +/-0,5 Hz, Bank Kit Studio, dan Penasihat AI Pro & Cloud Vault opsional.

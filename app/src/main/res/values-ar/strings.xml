@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LugTone</string>
+    <string name="nav_workbench">طاولة العمل</string>
+    <string name="nav_kit_matrix">بنك العدة</string>
+    <string name="nav_ai_advisor">مستشار الذكاء الاصطناعي</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <string name="shortcut_snare_short">سناير</string>
+    <string name="shortcut_snare_long">ضبط رأس طبلة السناير</string>
+    <string name="shortcut_tom_short">توم</string>
+    <string name="shortcut_tom_long">ضبط طبول التوم والفلور</string>
+    <string name="shortcut_kick_short">كيك</string>
+    <string name="shortcut_kick_long">ضبط طبلة الباس (كيك)</string>
+
+    <string name="widget_description">أهداف طبقة صوت عدة الطبول النشطة وبيانات توازن البراغي</string>
+    <string name="widget_title_format">%1$s · %2$s</string>
+    <string name="widget_balanced">البراغي متوازنة</string>
+    <string name="widget_needs_torque">تحقق من انتشار البراغي</string>
+    <string name="widget_open_tuner">فتح طاولة العمل</string>
+
+    <string name="mode_batter">الضرب (Batter)</string>
+    <string name="mode_resonant">الرنين (Resonant)</string>
+    <string name="lugs_count_label">%1$d برغي</string>
+    <string name="diameter_inches_format">%1$d بوصة</string>
+
+    <string name="workbench_target_label">الهدف</string>
+    <string name="workbench_fundamental_label">المركز (0,1)</string>
+    <string name="workbench_edge_mode_label">حافة البرغي (1,1)</string>
+    <string name="workbench_spread_label">الانتشار</string>
+    <string name="workbench_hz_format">%1$.1f هرتز</string>
+    <string name="workbench_delta_format">%1$+.1f هرتز</string>
+    <string name="workbench_band_lock">قفل النطاق</string>
+    <string name="workbench_band_lock_desc">يعزل التردد العلوي للبرغي ضمن ±%1$.0f هرتز لمنع قفز الأنماط</string>
+    <string name="workbench_mic_listen">استماع الميكروفون</string>
+    <string name="workbench_mic_stop">إيقاف الميكروفون</string>
+    <string name="workbench_tap_sample">اضرب البرغي رقم #%1$d</string>
+    <string name="workbench_next_star_lug">برغي النجمة التالي #%1$d</string>
+    <string name="workbench_clear_lugs">مسح البراغي</string>
+    <string name="workbench_lug_locked">مقفل ±0.5 هرتز</string>
+    <string name="workbench_lug_tighten">شد المسمار</string>
+    <string name="workbench_lug_loosen">إرخاء المسمار</string>
+    <string name="workbench_lug_unmeasured">اضرب البرغي رقم #%1$d قرب الإطار</string>
+    <string name="workbench_permission_rationale">يتيح الوصول إلى الميكروفون تحليل FFT في الوقت الفعلي واكتشاف طبقة الصوت بـ Goertzel في ذاكرة الجهاز دون حفظ الصوت.</string>
+    <string name="workbench_grant_mic">السماح بالميكروفون</string>
+    <string name="workbench_manual_hz_title">تعيين طبقة صوت البرغي #%1$d</string>
+    <string name="workbench_manual_hz_hint">الهرتز المقاس</string>
+    <string name="workbench_apply">تطبيق</string>
+    <string name="workbench_cancel">إلغاء</string>
+    <string name="workbench_step_star">تقدم النجمة</string>
+
+    <string name="kit_matrix_title">بنك عدة الاستوديو</string>
+    <string name="kit_add_kit">عدة جديدة</string>
+    <string name="kit_pro_limit_notice">تتضمن النسخة المجانية عدة كاملة واحدة من 5 قطع. ترقية إلى Pro لعدد غير محدود من العدد وبنوك الاستوديو.</string>
+    <string name="kit_interval_matrix_title">مصفوفة الضرب / الرنين والمجالات</string>
+    <string name="kit_ratio_format">النسبة %1$.2fx (%2$+.1f st)</string>
+    <string name="kit_interval_step_format">المجال من السابق: %1$s (%2$+.1f st)</string>
+    <string name="kit_share_csv">تصدير CSV</string>
+    <string name="kit_share_text">مشاركة الورقة</string>
+    <string name="kit_export_pdf">بطاقة PDF بعلامة تجارية (Pro)</string>
+    <string name="kit_drift_log_title">سجل انحراف شد رأس الطبلة</string>
+    <string name="kit_add_drift_log">تسجيل انحراف الرأس</string>
+    <string name="kit_drift_head_hint">موديل الرأس (مثل Coated Ambassador)</string>
+    <string name="kit_drift_notes_hint">ملاحظات الجلسة (الأماكن، المخمدات)</string>
+    <string name="kit_new_name_hint">اسم العدة (مثل Maple Jazz Club)</string>
+    <string name="kit_new_venue_hint">الغرفة / المكان</string>
+    <string name="kit_delete_confirm_title">حذف العدة؟</string>
+    <string name="kit_delete_confirm_body">إزالة %1$s وضبط الهيكل المحفوظ من هذا الجهاز؟</string>
+    <string name="kit_delete">حذف</string>
+
+    <string name="ai_advisor_title">مستشار الذكاء الاصطناعي الصوتي</string>
+    <string name="ai_advisor_subtitle">موالف رؤوس الطبول المتعدد الوسائط وزئير الحبال المدعوم بواسطة Gemini 2.5 Flash</string>
+    <string name="ai_genre_label">النوع الموسيقي المستهدف</string>
+    <string name="ai_pick_photo">إرفاق صورة الرأس</string>
+    <string name="ai_clear_photo">إزالة الصورة</string>
+    <string name="ai_photo_attached">تم إرفاق صورة رأس الطبلة</string>
+    <string name="ai_problem_hint">صف الرنين، أو زئير السناير، أو مشكلة الغرفة (اختياري)</string>
+    <string name="ai_analyze_cta">تحليل العدة واقتراح الهرتز</string>
+    <string name="ai_analyzing">جاري تحليل رنين الهيكل…</string>
+    <string name="ai_apply_targets">تطبيق الأهداف على العدة</string>
+    <string name="ai_applied_toast">تم تطبيق أهداف الذكاء الاصطناعي على العدة النشطة</string>
+    <string name="ai_pro_gate_title">ميزة Pro: مستشار رأس الطبلة بالذكاء الاصطناعي</string>
+    <string name="ai_pro_gate_desc">افتح تشخيصات صور Gemini 2.5 Flash، ونصائح عزل الطنين، ووصفات الأهداف الموسيقية الفورية.</string>
+    <string name="ai_unlock_pro">عرض خطط Pro</string>
+
+    <string name="settings_title">Pro، المزامنة والأجهزة</string>
+    <string name="pro_status_active">LugTone Pro مفعل</string>
+    <string name="pro_status_free">النسخة المجانية · موازن غير متصل</string>
+    <string name="pro_plan_monthly">شهري · 3.99 دولار/شهرياً</string>
+    <string name="pro_plan_yearly">سنوي · 24.99 دولار/سنوياً (أفضل قيمة)</string>
+    <string name="pro_plan_lifetime">فتح مدى الحياة · 49.99 دولار</string>
+    <string name="pro_restore_purchases">استعادة المشتريات</string>
+    <string name="pro_pending_notice">عملية الشراء في انتظار تأكيد Google Play.</string>
+    <string name="pro_debug_preview_title">اختبار معاينة Pro (فحص بدون اتصال)</string>
+    <string name="pro_debug_preview_desc">محاكاة مزايا Pro محلياً للاختبار بدون اتصال دون استخدام Google Play Billing.</string>
+
+    <string name="sync_title">خزنة عدة السحاب (Pro)</string>
+    <string name="sync_sign_in_google">تسجيل الدخول باستخدام Google</string>
+    <string name="sync_sign_out">تسجيل الخروج</string>
+    <string name="sync_now">مزامنة الخزنة الآن</string>
+    <string name="sync_signed_in_as">تم تسجيل الدخول باسم %1$s</string>
+    <string name="sync_offline_ready">نسخة احتياطية سحابية اختيارية · تعمل البيانات المحلية دون اتصال دائماً</string>
+
+    <string name="prefs_dynamic_color">الألوان الديناميكية Material You</string>
+    <string name="prefs_dynamic_color_desc">استخدام لوحة خلفية الشاشة بدلاً من النحاس المؤكسد والقيقب</string>
+    <string name="prefs_haptic_lock">نبضة القفل اللمسي الدقيق</string>
+    <string name="prefs_haptic_lock_desc">اهتزاز عندما يصل البرغي إلى ±0.5 هرتز من الهدف</string>
+    <string name="prefs_a4_reference">مرجع طبقة صوت A4: %1$d هرتز</string>
+    <string name="prefs_export_json">تصدير نسخة JSON الاحتياطية</string>
+    <string name="prefs_import_json">استيراد نسخة JSON الاحتياطية</string>
+    <string name="prefs_privacy_policy">سياسة الخصوصية</string>
+    <string name="prefs_privacy_summary">يعمل تحليل الصوت بالميكروفون حصرياً في الذاكرة المتطايرة. لا يتم تخزين أي صوت، ولا توجد إعلانات.</string>
+</resources>

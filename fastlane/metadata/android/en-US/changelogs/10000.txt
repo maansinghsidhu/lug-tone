@@ -1,0 +1,1 @@
+v1.0.0: Initial commercial release with 4-to-12-lug Radial Drumhead Workbench, transient-gated Bessel DSP, star-pattern torque guide, +/-0.5 Hz haptic lock pulse, Studio Kit Bank, and optional Pro AI Advisor & Cloud Vault.

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LugTone</string>
+    <string name="nav_workbench">Çalışma Tezgahı</string>
+    <string name="nav_kit_matrix">Kit Bankası</string>
+    <string name="nav_ai_advisor">Yapay Zeka Danışmanı</string>
+    <string name="nav_settings">Ayarlar</string>
+
+    <string name="shortcut_snare_short">Snare</string>
+    <string name="shortcut_snare_long">Sarımsak (Snare) Derisini Akort Et</string>
+    <string name="shortcut_tom_short">Tom</string>
+    <string name="shortcut_tom_long">Rack ve Floor Tom\'ları Akort Et</string>
+    <string name="shortcut_kick_short">Kick</string>
+    <string name="shortcut_kick_long">Bas Davulunu Akort Et</string>
+
+    <string name="widget_description">Aktif davul kiti ses yüksekliği hedefleri ve kulakçık denge telemetrisi</string>
+    <string name="widget_title_format">%1$s · %2$s</string>
+    <string name="widget_balanced">Kulakçıklar dengeli</string>
+    <string name="widget_needs_torque">Kulakçık yayılımını kontrol et</string>
+    <string name="widget_open_tuner">Çalışma Tezgahını Aç</string>
+
+    <string name="mode_batter">Vurucu (Batter)</string>
+    <string name="mode_resonant">Rezonans</string>
+    <string name="lugs_count_label">%1$d Kulakçık</string>
+    <string name="diameter_inches_format">%1$d&quot;</string>
+
+    <string name="workbench_target_label">Hedef</string>
+    <string name="workbench_fundamental_label">Merkez (0,1)</string>
+    <string name="workbench_edge_mode_label">Kulakçık Kenarı (1,1)</string>
+    <string name="workbench_spread_label">Yayılım</string>
+    <string name="workbench_hz_format">%1$.1f Hz</string>
+    <string name="workbench_delta_format">%1$+.1f Hz</string>
+    <string name="workbench_band_lock">Bant Kilidi</string>
+    <string name="workbench_band_lock_desc">Mod atlamasını önlemek için kulakçık üst tonunu ±%1$.0f Hz içinde izole eder</string>
+    <string name="workbench_mic_listen">Mikrofonu Dinle</string>
+    <string name="workbench_mic_stop">Mikrofonu Durdur</string>
+    <string name="workbench_tap_sample">#%1$d Nolu Kulakçığa Vur</string>
+    <string name="workbench_next_star_lug">Sonraki Yıldız Kulakçık #%1$d</string>
+    <string name="workbench_clear_lugs">Kulakçıkları Temizle</string>
+    <string name="workbench_lug_locked">Kilitlendi ±0.5 Hz</string>
+    <string name="workbench_lug_tighten">Pimi sıkılaştır</string>
+    <string name="workbench_lug_loosen">Pimi gevşet</string>
+    <string name="workbench_lug_unmeasured">Kenara yakın #%1$d nolu kulakçığa vur</string>
+    <string name="workbench_permission_rationale">Mikrofon erişimi, ses kaydetmeden cihaz belleğinde gerçek zamanlı FFT ve Goertzel perde algılamasını çalıştırır.</string>
+    <string name="workbench_grant_mic">Mikrofona İzin Ver</string>
+    <string name="workbench_manual_hz_title">#%1$d Nolu Kulakçık Perdesini Ayarla</string>
+    <string name="workbench_manual_hz_hint">Ölçülen Hz</string>
+    <string name="workbench_apply">Uygula</string>
+    <string name="workbench_cancel">İptal</string>
+    <string name="workbench_step_star">Yıldızı İlerle</string>
+
+    <string name="kit_matrix_title">Stüdyo Kit Bankası</string>
+    <string name="kit_add_kit">Yeni Kit</string>
+    <string name="kit_pro_limit_notice">Ücretsiz katman 1 tam 5 parça kit içerir. Sınırsız kitler ve mekan bankaları için Pro\'ya yükseltin.</string>
+    <string name="kit_interval_matrix_title">Batter / Rezonans &amp; Aralık Matrisi</string>
+    <string name="kit_ratio_format">Oran %1$.2fx (%2$+.1f st)</string>
+    <string name="kit_interval_step_format">Öncekinden aralık: %1$s (%2$+.1f st)</string>
+    <string name="kit_share_csv">CSV Dışa Aktar</string>
+    <string name="kit_share_text">Sayfayı Paylaş</string>
+    <string name="kit_export_pdf">Markalı PDF Kartı (Pro)</string>
+    <string name="kit_drift_log_title">Deri Aşınma Gerginlik Kayması Günlüğü</string>
+    <string name="kit_add_drift_log">Deri Kaymasını Kaydet</string>
+    <string name="kit_drift_head_hint">Deri modeli (örn. Coated Ambassador)</string>
+    <string name="kit_drift_notes_hint">Oturum notları (mekanlar, susturucular)</string>
+    <string name="kit_new_name_hint">Kit adı (örn. Maple Jazz Club)</string>
+    <string name="kit_new_venue_hint">Oda / Mekan</string>
+    <string name="kit_delete_confirm_title">Kiti Sil?</string>
+    <string name="kit_delete_confirm_body">%1$s ve kaydedilen kabuk akortları bu cihazdan kaldırılsın mı?</string>
+    <string name="kit_delete">Sil</string>
+
+    <string name="ai_advisor_title">Akustik Yapay Zeka Danışmanı</string>
+    <string name="ai_advisor_subtitle">Gemini 2.5 Flash tarafından desteklenen çok modlu davul derisi ve sempatik vızıltı akortcusu</string>
+    <string name="ai_genre_label">Hedef Tür</string>
+    <string name="ai_pick_photo">Deri Fotoğrafı Ekle</string>
+    <string name="ai_clear_photo">Fotoğrafı Kaldır</string>
+    <string name="ai_photo_attached">Davul derisi fotoğrafı eklendi</string>
+    <string name="ai_problem_hint">Çınlamayı, snare vızıltısını veya oda sorununu açıklayın (isteğe bağlı)</string>
+    <string name="ai_analyze_cta">Kiti Analiz Et ve Hz Öner</string>
+    <string name="ai_analyzing">Kabuk rezonansları analiz ediliyor…</string>
+    <string name="ai_apply_targets">Hedefleri Kite Uygula</string>
+    <string name="ai_applied_toast">Yapay zeka hedefleri aktif kite uygulandı</string>
+    <string name="ai_pro_gate_title">Pro Özellik: Yapay Zeka Davul Derisi Danışmanı</string>
+    <string name="ai_pro_gate_desc">Gemini 2.5 Flash fotoğraf teşhislerinin, vızıltı yalıtım ipuçlarının ve anlık tür hedef reçetelerinin kilidini açın.</string>
+    <string name="ai_unlock_pro">Pro Planlarını Görüntüle</string>
+
+    <string name="settings_title">Pro, Senkronizasyon ve Donanım</string>
+    <string name="pro_status_active">LugTone Pro Aktif</string>
+    <string name="pro_status_free">Ücretsiz Katman · Çevrimdışı Ekolayzer</string>
+    <string name="pro_plan_monthly">Aylık · 3,99 $/ay</string>
+    <string name="pro_plan_yearly">Yıllık · 24,99 $/yıl (En İyi Değer)</string>
+    <string name="pro_plan_lifetime">Ömür Boyu Kilit Açma · 49,99 $</string>
+    <string name="pro_restore_purchases">Satın Alımları Geri Yükle</string>
+    <string name="pro_pending_notice">Satın alma Google Play onayını bekliyor.</string>
+    <string name="pro_debug_preview_title">Pro Önizlemesini Test Et (Çevrimdışı QA)</string>
+    <string name="pro_debug_preview_desc">Play Billing olmadan çevrimdışı test için Pro haklarını yerel olarak simüle edin.</string>
+
+    <string name="sync_title">Bulut Kit Kasası (Pro)</string>
+    <string name="sync_sign_in_google">Google ile Giriş Yap</string>
+    <string name="sync_sign_out">Çıkış Yap</string>
+    <string name="sync_now">Kasayı Şimdi Senkronize Et</string>
+    <string name="sync_signed_in_as">%1$s olarak giriş yapıldı</string>
+    <string name="sync_offline_ready">İsteğe bağlı bulut yedekleme · Yerel veriler her zaman çevrimdışı çalışır</string>
+
+    <string name="prefs_dynamic_color">Material You Dinamik Renk</string>
+    <string name="prefs_dynamic_color_desc">Anodized Copper &amp; Maple yerine duvar kağıdı paletini kullan</string>
+    <string name="prefs_haptic_lock">Hassas Dokunsal Kilit Darbesi</string>
+    <string name="prefs_haptic_lock_desc">Bir kulakçık hedefin ±0.5 Hz\'ine ulaştığında titreş</string>
+    <string name="prefs_a4_reference">A4 Perde Referansı: %1$d Hz</string>
+    <string name="prefs_export_json">JSON Yedeğini Dışa Aktar</string>
+    <string name="prefs_import_json">JSON Yedeğini İçe Aktar</string>
+    <string name="prefs_privacy_policy">Gizlilik Politikası</string>
+    <string name="prefs_privacy_summary">Mikrofon DSP\'si katı bir şekilde uçucu bellekte çalışır. Ses depolanmaz, sıfır reklam.</string>
+</resources>

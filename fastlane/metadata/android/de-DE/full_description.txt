@@ -1,0 +1,17 @@
+LugTone ist ein präziser radialer Trommelfell-Tuner und Studio-Kit-Speicher, entwickelt für Schlagzeuger und Drum-Techniker, die eine schnelle, wiederholbare akustische Balance ohne Testschranken oder Werbung suchen.
+
+HAUPTMERKMALE (100% OFFLINE-GRATISVERSION)
+• Radikaler Trommelfell-Stimmschrauben-Workbench: Interaktives 4-, 6-, 8-, 10- und 12-Schrauben-Polygon-Radar zeichnet live Hz pro Stimmschraube gegen Ihren Ziel-Tonhöhenring auf.
+• Transienten-gefilterter Bessel-Modus-DSP: Trennt den Grundton der Kreis membran (0,1) von der Schraubenrand-Tonhöhe (1,1) in einem benutzerdefinierten Frequenzband — verhindert Frequenzsprünge an den Stimmschrauben.
+• Geführtes Stern-Muster-Drehmoment-Schema: Animierte Cross-Drumhead-Drehmomentpfeile zeigen exakt die nächste Stimmschraube für gleichmäßige Fellspannung.
+• Präziser haptischer Einrastimpuls: Knackige taktile Bestätigung, sobald eine Schraube ±0,5 Hz der Ziel Frequenz erreicht.
+• Studio-Kit-Bank & Musikalische Intervalle: Speichern Sie Snare-, Kick- und Tom-Schlag- und Resonanzziele mit Echtzeit-Verhältnissen und musikalischen Intervallabständen plus Schnellstart-Verknüpfungen und einem Startbildschirm-Widget.
+• Klartext- & CSV-Stimmkarten-Freigabe: Senden Sie saubere Stimmkarten an Bühnentechniker und Toningenieure.
+
+LUGTONE PRO (OPTIONALES UPGRADE)
+• Akustischer KI-Berater (Gemini 2.5 Flash): Analysiert Trommelfellfotos und gemessene Kessel-Hz, um genre-spezifische Schlag-/Resonanzziele vorzuschlagen und sympathisches Snare-Rasseln zu eliminieren.
+• Unbegrenzte Kits & Spannungsdrift-Protokolle: Speichern Sie mehrere Veranstaltungs-Kits und verfolgen Sie die Fellverschleiß-Tonhöhendrift im Laufe der Zeit.
+• Marken-PDF-Stimmkarte & Cloud-Kit-Tresor: Exportieren Sie Studio-PDF-Karten und synchronisieren Sie optional geräteübergreifend.
+
+DATENSCHUTZ & KEINE WERBUNG
+Live-Mikrofon-DSP läuft strikt im flüchtigen Speicher. Audio wird niemals aufgezeichnet oder hochgeladen. Keine Werbung, kein erzwungener Login.

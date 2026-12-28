@@ -1,0 +1,1 @@
+v1.0.0: Rilascio commerciale iniziale con banco di lavoro radiale da 4 a 12 tiranti, DSP Bessel con gate dei transienti, guida di serraggio a stella, impulso aptico ±0,5 Hz, bank kit da studio e consulente IA Pro & caveau cloud opzionali.

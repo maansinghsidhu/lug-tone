@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_snare"
+        android:shortcutId="tune_snare"
+        android:shortcutLongLabel="@string/shortcut_snare_long"
+        android:shortcutShortLabel="@string/shortcut_snare_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="lugtone://tune?shell=snare"
+            android:targetClass="com.northfield.lugtone.MainActivity"
+            android:targetPackage="com.northfield.lugtone" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_tom"
+        android:shortcutId="tune_tom"
+        android:shortcutLongLabel="@string/shortcut_tom_long"
+        android:shortcutShortLabel="@string/shortcut_tom_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="lugtone://tune?shell=tom"
+            android:targetClass="com.northfield.lugtone.MainActivity"
+            android:targetPackage="com.northfield.lugtone" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_kick"
+        android:shortcutId="tune_kick"
+        android:shortcutLongLabel="@string/shortcut_kick_long"
+        android:shortcutShortLabel="@string/shortcut_kick_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="lugtone://tune?shell=kick"
+            android:targetClass="com.northfield.lugtone.MainActivity"
+            android:targetPackage="com.northfield.lugtone" />
+    </shortcut>
+</shortcuts>

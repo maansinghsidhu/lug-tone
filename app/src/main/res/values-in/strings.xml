@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LugTone</string>
+    <string name="nav_workbench">Meja Kerja</string>
+    <string name="nav_kit_matrix">Bank Kit</string>
+    <string name="nav_ai_advisor">Penasihat AI</string>
+    <string name="nav_settings">Pengaturan</string>
+
+    <string name="shortcut_snare_short">Snare</string>
+    <string name="shortcut_snare_long">Penyelarasan Kepala Snare</string>
+    <string name="shortcut_tom_short">Tom</string>
+    <string name="shortcut_tom_long">Penyelarasan Rack &amp; Floor Tom</string>
+    <string name="shortcut_kick_short">Kick</string>
+    <string name="shortcut_kick_long">Penyelarasan Drum Kick</string>
+
+    <string name="widget_description">Target pitch kit drum aktif dan telemetri keseimbangan lug</string>
+    <string name="widget_title_format">%1$s · %2$s</string>
+    <string name="widget_balanced">Lug seimbang</string>
+    <string name="widget_needs_torque">Periksa rentang lug</string>
+    <string name="widget_open_tuner">Buka Meja Kerja</string>
+
+    <string name="mode_batter">Batter</string>
+    <string name="mode_resonant">Resonan</string>
+    <string name="lugs_count_label">%1$d Lug</string>
+    <string name="diameter_inches_format">%1$d&quot;</string>
+
+    <string name="workbench_target_label">Target</string>
+    <string name="workbench_fundamental_label">Pusat (0,1)</string>
+    <string name="workbench_edge_mode_label">Tepi Lug (1,1)</string>
+    <string name="workbench_spread_label">Rentang</string>
+    <string name="workbench_hz_format">%1$.1f Hz</string>
+    <string name="workbench_delta_format">%1$+.1f Hz</string>
+    <string name="workbench_band_lock">Kunci Pita</string>
+    <string name="workbench_band_lock_desc">Mengisolasi overtone lug dalam ±%1$.0f Hz untuk mencegah lompatan mode</string>
+    <string name="workbench_mic_listen">Dengarkan Mic</string>
+    <string name="workbench_mic_stop">Hentikan Mic</string>
+    <string name="workbench_tap_sample">Pukul Lug #%1$d</string>
+    <string name="workbench_next_star_lug">Lug Bintang Berikutnya #%1$d</string>
+    <string name="workbench_clear_lugs">Bersihkan Lug</string>
+    <string name="workbench_lug_locked">Terkunci ±0,5 Hz</string>
+    <string name="workbench_lug_tighten">Kencangkan baut</string>
+    <string name="workbench_lug_loosen">Longgarkan baut</string>
+    <string name="workbench_lug_unmeasured">Pukul lug #%1$d dekat pelek</string>
+    <string name="workbench_permission_rationale">Akses mikrofon mendukung FFT waktu nyata dan deteksi pitch Goertzel di memori perangkat tanpa menyimpan audio.</string>
+    <string name="workbench_grant_mic">Izinkan Mic</string>
+    <string name="workbench_manual_hz_title">Atur Pitch Lug #%1$d</string>
+    <string name="workbench_manual_hz_hint">Hz Terukur</string>
+    <string name="workbench_apply">Terapkan</string>
+    <string name="workbench_cancel">Batal</string>
+    <string name="workbench_step_star">Langkah Bintang</string>
+
+    <string name="kit_matrix_title">Bank Kit Studio</string>
+    <string name="kit_add_kit">Kit Baru</string>
+    <string name="kit_pro_limit_notice">Tingkat gratis mencakup 1 kit 5-bagian lengkap. Tingkatkan ke Pro untuk kit tak terbatas dan bank studio.</string>
+    <string name="kit_interval_matrix_title">Batter / Resonan &amp; Matriks Interval</string>
+    <string name="kit_ratio_format">Rasio %1$.2fx (%2$+.1f st)</string>
+    <string name="kit_interval_step_format">Interval dari sblmnya: %1$s (%2$+.1f st)</string>
+    <string name="kit_share_csv">Ekspor CSV</string>
+    <string name="kit_share_text">Bagikan Lembar</string>
+    <string name="kit_export_pdf">Kartu PDF Bermerek (Pro)</string>
+    <string name="kit_drift_log_title">Catatan Pergeseran Ketegangan Kepala Drum</string>
+    <string name="kit_add_drift_log">Catat Pergeseran Kepala</string>
+    <string name="kit_drift_head_hint">Model kepala (mis. Coated Ambassador)</string>
+    <string name="kit_drift_notes_hint">Catatan sesi (ruangan, peredam)</string>
+    <string name="kit_new_name_hint">Nama kit (mis. Maple Jazz Club)</string>
+    <string name="kit_new_venue_hint">Ruangan / Venue</string>
+    <string name="kit_delete_confirm_title">Hapus Kit?</string>
+    <string name="kit_delete_confirm_body">Hapus %1$s dan penyetelan shell yang disimpan dari perangkat ini?</string>
+    <string name="kit_delete">Hapus</string>
+
+    <string name="ai_advisor_title">Penasihat AI Akustik</string>
+    <string name="ai_advisor_subtitle">Tuner kepala drum multimodal &amp; dengung simpatik didukung oleh Gemini 2.5 Flash</string>
+    <string name="ai_genre_label">Genre Target</string>
+    <string name="ai_pick_photo">Lampirkan Foto Kepala</string>
+    <string name="ai_clear_photo">Hapus Foto</string>
+    <string name="ai_photo_attached">Foto kepala drum dilampirkan</string>
+    <string name="ai_problem_hint">Deskripsikan dering, dengung snare, atau masalah ruangan (opsional)</string>
+    <string name="ai_analyze_cta">Analisis Kit &amp; Sarankan Hz</string>
+    <string name="ai_analyzing">Menganalisis resonansi shell…</string>
+    <string name="ai_apply_targets">Terapkan Target ke Kit</string>
+    <string name="ai_applied_toast">Target AI diterapkan ke kit aktif</string>
+    <string name="ai_pro_gate_title">Fitur Pro: Penasihat Kepala Drum AI</string>
+    <string name="ai_pro_gate_desc">Buka diagnostik foto Gemini 2.5 Flash, kiat isolasi dengung, dan resep target genre instan.</string>
+    <string name="ai_unlock_pro">Lihat Paket Pro</string>
+
+    <string name="settings_title">Pro, Sinkronisasi &amp; Perangkat Keras</string>
+    <string name="pro_status_active">LugTone Pro Aktif</string>
+    <string name="pro_status_free">Tingkat Gratis · Equalizer Offline</string>
+    <string name="pro_plan_monthly">Bulanan · $3,99/bln</string>
+    <string name="pro_plan_yearly">Tahunan · $24,99/thn (Nilai Terbaik)</string>
+    <string name="pro_plan_lifetime">Buka Permanen · $49,99</string>
+    <string name="pro_restore_purchases">Pulihkan Pembelian</string>
+    <string name="pro_pending_notice">Pembelian tertunda konfirmasi Google Play.</string>
+    <string name="pro_debug_preview_title">Uji Pratinjau Pro (QA Offline)</string>
+    <string name="pro_debug_preview_desc">Simulasikan hak istimewa Pro secara lokal untuk pengujian offline tanpa Play Billing.</string>
+
+    <string name="sync_title">Vault Kit Cloud (Pro)</string>
+    <string name="sync_sign_in_google">Masuk dengan Google</string>
+    <string name="sync_sign_out">Keluar</string>
+    <string name="sync_now">Sinkronkan Vault Sekarang</string>
+    <string name="sync_signed_in_as">Masuk sebagai %1$s</string>
+    <string name="sync_offline_ready">Cadangan cloud opsional · Data lokal selalu bekerja secara offline</string>
+
+    <string name="prefs_dynamic_color">Warna Dinamis Material You</string>
+    <string name="prefs_dynamic_color_desc">Gunakan palet wallpaper alih-alih Anodized Copper &amp; Maple</string>
+    <string name="prefs_haptic_lock">Denyut Pengunci Haptik Presisi</string>
+    <string name="prefs_haptic_lock_desc">Bergetar saat lug mencapai ±0,5 Hz dari target</string>
+    <string name="prefs_a4_reference">Referensi Pitch A4: %1$d Hz</string>
+    <string name="prefs_export_json">Ekspor Cadangan JSON</string>
+    <string name="prefs_import_json">Impor Cadangan JSON</string>
+    <string name="prefs_privacy_policy">Kebijakan Privasi</string>
+    <string name="prefs_privacy_summary">DSP mikrofon berjalan ketat di memori volatil. Tidak ada audio yang disimpan, nol iklan.</string>
+</resources>
