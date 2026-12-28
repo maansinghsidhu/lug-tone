@@ -39,17 +39,13 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.northfield.lugtone.R
 import com.northfield.lugtone.ui.advisor.AiAdvisorScreen
+import com.northfield.lugtone.ui.kit.KitMatrixActions
 import com.northfield.lugtone.ui.kit.KitMatrixScreen
+import com.northfield.lugtone.ui.settings.SettingsActions
 import com.northfield.lugtone.ui.settings.SettingsAndProScreen
 import com.northfield.lugtone.ui.theme.LugToneTheme
+import com.northfield.lugtone.ui.workbench.WorkbenchActions
 import com.northfield.lugtone.ui.workbench.WorkbenchScreen
-
-enum class LugToneDestination {
-    WORKBENCH,
-    KIT_MATRIX,
-    AI_ADVISOR,
-    SETTINGS,
-}
 
 @Composable
 fun LugToneApp(
@@ -114,36 +110,10 @@ fun LugToneApp(
                     }
                 },
                 bottomBar = {
-                    NavigationBar {
-                        NavigationBarItem(
-                            selected = activeTab == LugToneDestination.WORKBENCH,
-                            onClick = { activeTab = LugToneDestination.WORKBENCH },
-                            icon = { Icon(Icons.Default.GraphicEq, contentDescription = null) },
-                            label = { Text(stringResource(R.string.nav_workbench), maxLines = 1) },
-                            modifier = Modifier.testTag("nav_workbench"),
-                        )
-                        NavigationBarItem(
-                            selected = activeTab == LugToneDestination.KIT_MATRIX,
-                            onClick = { activeTab = LugToneDestination.KIT_MATRIX },
-                            icon = { Icon(Icons.Default.LibraryMusic, contentDescription = null) },
-                            label = { Text(stringResource(R.string.nav_kit_matrix), maxLines = 1) },
-                            modifier = Modifier.testTag("nav_kit_matrix"),
-                        )
-                        NavigationBarItem(
-                            selected = activeTab == LugToneDestination.AI_ADVISOR,
-                            onClick = { activeTab = LugToneDestination.AI_ADVISOR },
-                            icon = { Icon(Icons.Default.AutoAwesome, contentDescription = null) },
-                            label = { Text(stringResource(R.string.nav_ai_advisor), maxLines = 1) },
-                            modifier = Modifier.testTag("nav_ai_advisor"),
-                        )
-                        NavigationBarItem(
-                            selected = activeTab == LugToneDestination.SETTINGS,
-                            onClick = { activeTab = LugToneDestination.SETTINGS },
-                            icon = { Icon(Icons.Default.Settings, contentDescription = null) },
-                            label = { Text(stringResource(R.string.nav_settings), maxLines = 1) },
-                            modifier = Modifier.testTag("nav_settings"),
-                        )
-                    }
+                    LugToneBottomBar(
+                        activeTab = activeTab,
+                        onSelectTab = { activeTab = it },
+                    )
                 },
             ) { innerPadding ->
                 Box(
@@ -154,32 +124,36 @@ fun LugToneApp(
                     when (activeTab) {
                         LugToneDestination.WORKBENCH -> WorkbenchScreen(
                             state = state,
-                            onSelectShell = viewModel::selectShell,
-                            onSetHeadSide = viewModel::setHeadSide,
-                            onSelectLug = viewModel::selectLug,
-                            onAdvanceStar = viewModel::advanceStarStep,
-                            onToggleMic = viewModel::toggleMicListening,
-                            onStrikeSample = { viewModel.strikeActiveLugSample(exactTargetHit = false) },
-                            onSetManualLugHz = viewModel::setManualLugHz,
-                            onClearLugs = viewModel::clearCurrentHeadLugs,
-                            onAdjustTargetHz = viewModel::adjustTargetHz,
-                            onSetLugCount = viewModel::setLugCount,
-                            onToggleBandLock = viewModel::setBandLock,
+                            actions = WorkbenchActions(
+                                onSelectShell = viewModel::selectShell,
+                                onSetHeadSide = viewModel::setHeadSide,
+                                onSelectLug = viewModel::selectLug,
+                                onAdvanceStar = viewModel::advanceStarStep,
+                                onToggleMic = viewModel::toggleMicListening,
+                                onStrikeSample = { viewModel.strikeActiveLugSample(exactTargetHit = false) },
+                                onSetManualLugHz = viewModel::setManualLugHz,
+                                onClearLugs = viewModel::clearCurrentHeadLugs,
+                                onAdjustTargetHz = viewModel::adjustTargetHz,
+                                onSetLugCount = viewModel::setLugCount,
+                                onToggleBandLock = viewModel::setBandLock,
+                            ),
                         )
                         LugToneDestination.KIT_MATRIX -> KitMatrixScreen(
                             state = state,
-                            onSelectKit = viewModel::selectKit,
-                            onSelectShellAndTune = { shellId ->
-                                viewModel.selectShell(shellId)
-                                activeTab = LugToneDestination.WORKBENCH
-                            },
-                            onCreateKit = viewModel::createNewKit,
-                            onDeleteKit = viewModel::deleteKit,
-                            onAddDriftLog = viewModel::logHeadDrift,
-                            onBuildCsv = viewModel::buildKitCsv,
-                            onBuildPlainText = viewModel::buildKitPlainText,
-                            onExportPdf = viewModel::exportPdfFile,
-                            onNavigateToPro = { activeTab = LugToneDestination.SETTINGS },
+                            actions = KitMatrixActions(
+                                onSelectKit = viewModel::selectKit,
+                                onSelectShellAndTune = { shellId ->
+                                    viewModel.selectShell(shellId)
+                                    activeTab = LugToneDestination.WORKBENCH
+                                },
+                                onCreateKit = viewModel::createNewKit,
+                                onDeleteKit = viewModel::deleteKit,
+                                onAddDriftLog = viewModel::logHeadDrift,
+                                onBuildCsv = viewModel::buildKitCsv,
+                                onBuildPlainText = viewModel::buildKitPlainText,
+                                onExportPdf = viewModel::exportPdfFile,
+                                onNavigateToPro = { activeTab = LugToneDestination.SETTINGS },
+                            ),
                         )
                         LugToneDestination.AI_ADVISOR -> AiAdvisorScreen(
                             state = state,
@@ -192,21 +166,67 @@ fun LugToneApp(
                         )
                         LugToneDestination.SETTINGS -> SettingsAndProScreen(
                             state = state,
-                            onPurchasePlan = viewModel::launchPurchase,
-                            onRestorePurchases = viewModel::restorePurchases,
-                            onToggleProPreview = viewModel::setProPreview,
-                            onSignInGoogle = viewModel::signInWithGoogle,
-                            onSignOut = viewModel::signOut,
-                            onSyncVault = viewModel::syncCloudVault,
-                            onToggleDynamicColor = viewModel::setDynamicColor,
-                            onToggleHapticLock = viewModel::setHapticLock,
-                            onAdjustA4Hz = viewModel::setA4Reference,
-                            onExportBackupJson = viewModel::exportJsonBackup,
-                            onImportBackupJson = viewModel::importJsonBackup,
+                            actions = SettingsActions(
+                                onPurchasePlan = viewModel::launchPurchase,
+                                onRestorePurchases = viewModel::restorePurchases,
+                                onToggleProPreview = viewModel::setProPreview,
+                                onSignInGoogle = viewModel::signInWithGoogle,
+                                onSignOut = viewModel::signOut,
+                                onSyncVault = viewModel::syncCloudVault,
+                                onToggleDynamicColor = viewModel::setDynamicColor,
+                                onToggleHapticLock = viewModel::setHapticLock,
+                                onAdjustA4Hz = viewModel::setA4Reference,
+                                onExportBackupJson = viewModel::exportJsonBackup,
+                                onImportBackupJson = viewModel::importJsonBackup,
+                            ),
                         )
                     }
                 }
             }
         }
     }
+}
+
+@Composable
+private fun LugToneBottomBar(
+    activeTab: LugToneDestination,
+    onSelectTab: (LugToneDestination) -> Unit,
+) {
+    NavigationBar {
+        NavigationBarItem(
+            selected = activeTab == LugToneDestination.WORKBENCH,
+            onClick = { onSelectTab(LugToneDestination.WORKBENCH) },
+            icon = { Icon(Icons.Default.GraphicEq, contentDescription = null) },
+            label = { Text(stringResource(R.string.nav_workbench), maxLines = 1) },
+            modifier = Modifier.testTag("nav_workbench"),
+        )
+        NavigationBarItem(
+            selected = activeTab == LugToneDestination.KIT_MATRIX,
+            onClick = { onSelectTab(LugToneDestination.KIT_MATRIX) },
+            icon = { Icon(Icons.Default.LibraryMusic, contentDescription = null) },
+            label = { Text(stringResource(R.string.nav_kit_matrix), maxLines = 1) },
+            modifier = Modifier.testTag("nav_kit_matrix"),
+        )
+        NavigationBarItem(
+            selected = activeTab == LugToneDestination.AI_ADVISOR,
+            onClick = { onSelectTab(LugToneDestination.AI_ADVISOR) },
+            icon = { Icon(Icons.Default.AutoAwesome, contentDescription = null) },
+            label = { Text(stringResource(R.string.nav_ai_advisor), maxLines = 1) },
+            modifier = Modifier.testTag("nav_ai_advisor"),
+        )
+        NavigationBarItem(
+            selected = activeTab == LugToneDestination.SETTINGS,
+            onClick = { onSelectTab(LugToneDestination.SETTINGS) },
+            icon = { Icon(Icons.Default.Settings, contentDescription = null) },
+            label = { Text(stringResource(R.string.nav_settings), maxLines = 1) },
+            modifier = Modifier.testTag("nav_settings"),
+        )
+    }
+}
+
+private enum class LugToneDestination {
+    WORKBENCH,
+    KIT_MATRIX,
+    AI_ADVISOR,
+    SETTINGS,
 }

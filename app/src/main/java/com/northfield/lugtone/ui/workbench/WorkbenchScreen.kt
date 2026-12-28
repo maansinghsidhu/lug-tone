@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -65,30 +64,36 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.northfield.lugtone.R
+import com.northfield.lugtone.domain.model.DrumShell
 import com.northfield.lugtone.domain.model.HeadSide
 import com.northfield.lugtone.domain.tuning.LugAction
 import com.northfield.lugtone.domain.tuning.StarPatternSequencer
+import com.northfield.lugtone.domain.tuning.StarSequenceStatus
 import com.northfield.lugtone.ui.LugToneUiState
 import com.northfield.lugtone.ui.components.RadialDrumheadCanvas
+import com.northfield.lugtone.ui.components.RadialDrumheadState
 import com.northfield.lugtone.ui.theme.TabularMonoMedium
 import com.northfield.lugtone.ui.theme.TabularMonoSmall
 import java.util.Locale
 
-@OptIn(ExperimentalLayoutApi::class)
+data class WorkbenchActions(
+    val onSelectShell: (String) -> Unit,
+    val onSetHeadSide: (HeadSide) -> Unit,
+    val onSelectLug: (Int) -> Unit,
+    val onAdvanceStar: () -> Unit,
+    val onToggleMic: (Boolean) -> Unit,
+    val onStrikeSample: () -> Unit,
+    val onSetManualLugHz: (Int, Double) -> Unit,
+    val onClearLugs: () -> Unit,
+    val onAdjustTargetHz: (Double) -> Unit,
+    val onSetLugCount: (Int) -> Unit,
+    val onToggleBandLock: (Boolean) -> Unit,
+)
+
 @Composable
 fun WorkbenchScreen(
     state: LugToneUiState,
-    onSelectShell: (String) -> Unit,
-    onSetHeadSide: (HeadSide) -> Unit,
-    onSelectLug: (Int) -> Unit,
-    onAdvanceStar: () -> Unit,
-    onToggleMic: (Boolean) -> Unit,
-    onStrikeSample: () -> Unit,
-    onSetManualLugHz: (Int, Double) -> Unit,
-    onClearLugs: () -> Unit,
-    onAdjustTargetHz: (Double) -> Unit,
-    onSetLugCount: (Int) -> Unit,
-    onToggleBandLock: (Boolean) -> Unit,
+    actions: WorkbenchActions,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -104,7 +109,7 @@ fun WorkbenchScreen(
         contract = ActivityResultContracts.RequestPermission(),
     ) { granted ->
         hasMicPermission = granted
-        if (granted) onToggleMic(true)
+        if (granted) actions.onToggleMic(true)
     }
 
     var manualDialogLug by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -119,8 +124,6 @@ fun WorkbenchScreen(
 
     val targetHz = shell.targetHzFor(state.headSide)
     val lugsHz = shell.lugsFor(state.headSide)
-    val activeMeasured = lugsHz.getOrNull(star.activeLugIndex)
-    val activeAction = StarPatternSequencer.classifyLug(activeMeasured, targetHz)
 
     LazyColumn(
         modifier = modifier
@@ -129,55 +132,21 @@ fun WorkbenchScreen(
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        // Shell selector strip (Snare / Toms / Kick)
         item {
-            val shells = state.activeKit?.shells.orEmpty()
-            LazyRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                items(shells, key = { it.id }) { item ->
-                    FilterChip(
-                        selected = item.id == shell.id,
-                        onClick = { onSelectShell(item.id) },
-                        label = { Text(item.name, maxLines = 1) },
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("chip_shell_${item.shellType.name.lowercase()}_${item.diameterInches}"),
-                    )
-                }
-            }
+            ShellSelectorStrip(
+                shells = state.activeKit?.shells.orEmpty(),
+                activeShellId = shell.id,
+                onSelectShell = actions.onSelectShell,
+            )
         }
 
-        // Batter / Resonant toggle + Target stepper
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                SingleChoiceSegmentedButtonRow(modifier = Modifier.weight(1f)) {
-                    SegmentedButton(
-                        selected = state.headSide == HeadSide.BATTER,
-                        onClick = { onSetHeadSide(HeadSide.BATTER) },
-                        shape = SegmentedButtonDefaults.itemShape(0, 2),
-                        modifier = Modifier.testTag("btn_side_batter"),
-                    ) {
-                        Text(stringResource(R.string.mode_batter), maxLines = 1)
-                    }
-                    SegmentedButton(
-                        selected = state.headSide == HeadSide.RESONANT,
-                        onClick = { onSetHeadSide(HeadSide.RESONANT) },
-                        shape = SegmentedButtonDefaults.itemShape(1, 2),
-                        modifier = Modifier.testTag("btn_side_resonant"),
-                    ) {
-                        Text(stringResource(R.string.mode_resonant), maxLines = 1)
-                    }
-                }
-            }
+            HeadSideRow(
+                headSide = state.headSide,
+                onSetHeadSide = actions.onSetHeadSide,
+            )
         }
 
-        // Interactive Radial Drumhead Lug-Map Canvas
         item {
             Box(
                 modifier = Modifier
@@ -186,20 +155,18 @@ fun WorkbenchScreen(
                 contentAlignment = Alignment.Center,
             ) {
                 RadialDrumheadCanvas(
-                    lugCount = shell.lugCount,
-                    lugsHz = lugsHz,
-                    targetHz = targetHz,
-                    activeLugIndex = star.activeLugIndex,
-                    nextStarLugIndex = star.nextLugIndex,
-                    liveDetectedHz = state.liveAnalysis?.detectedPitchHz ?: 0.0,
-                    fundamentalHz = state.liveAnalysis?.fundamentalHz ?: 0.0,
+                    radarState = RadialDrumheadState(
+                        lugCount = shell.lugCount,
+                        lugsHz = lugsHz,
+                        targetHz = targetHz,
+                        activeLugIndex = star.activeLugIndex,
+                        nextStarLugIndex = star.nextLugIndex,
+                        liveDetectedHz = state.liveAnalysis?.detectedPitchHz ?: 0.0,
+                        fundamentalHz = state.liveAnalysis?.fundamentalHz ?: 0.0,
+                    ),
                     onSelectLug = { idx ->
-                        onSelectLug(idx)
-                        manualHzInput = String.format(
-                            Locale.US,
-                            "%.1f",
-                            lugsHz.getOrNull(idx) ?: targetHz,
-                        )
+                        actions.onSelectLug(idx)
+                        manualHzInput = String.format(Locale.US, "%.1f", lugsHz.getOrNull(idx) ?: targetHz)
                         manualDialogLug = idx
                     },
                     modifier = Modifier.size(292.dp),
@@ -207,341 +174,447 @@ fun WorkbenchScreen(
             }
         }
 
-        // Primary Action Row: Listen Mic + Strike Active Lug + Advance Star
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Button(
-                    onClick = {
-                        if (hasMicPermission) {
-                            onToggleMic(true)
-                        } else {
-                            permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
-                        }
-                    },
-                    colors = if (state.isListeningMic) {
-                        ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
-                    } else {
-                        ButtonDefaults.buttonColors()
-                    },
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_toggle_mic"),
-                ) {
-                    Icon(
-                        imageVector = if (state.isListeningMic) Icons.Default.MicOff else Icons.Default.Mic,
-                        contentDescription = null,
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Text(
-                        text = if (state.isListeningMic) {
-                            stringResource(R.string.workbench_mic_stop)
-                        } else {
-                            stringResource(R.string.workbench_mic_listen)
-                        },
-                        maxLines = 1,
-                    )
-                }
-
-                OutlinedButton(
-                    onClick = onStrikeSample,
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_strike_sample"),
-                ) {
-                    Icon(Icons.Default.TouchApp, contentDescription = null)
-                    Spacer(Modifier.width(6.dp))
-                    Text(
-                        text = stringResource(R.string.workbench_tap_sample, star.activeLugIndex + 1),
-                        maxLines = 1,
-                    )
-                }
-            }
+            WorkbenchPrimaryButtons(
+                isListeningMic = state.isListeningMic,
+                activeLugNumber = star.activeLugIndex + 1,
+                onMicClick = {
+                    if (hasMicPermission) actions.onToggleMic(true)
+                    else permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                },
+                onStrikeSample = actions.onStrikeSample,
+            )
         }
 
-        // Star-Pattern Torque Guidance & Telemetry Card
         item {
-            Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            val statusText = when (activeAction) {
-                                LugAction.LOCKED -> stringResource(R.string.workbench_lug_locked)
-                                LugAction.TIGHTEN -> stringResource(R.string.workbench_lug_tighten)
-                                LugAction.LOOSEN -> stringResource(R.string.workbench_lug_loosen)
-                                LugAction.UNMEASURED -> stringResource(
-                                    R.string.workbench_lug_unmeasured,
-                                    star.activeLugIndex + 1,
-                                )
-                            }
-                            Text(
-                                text = statusText,
-                                style = MaterialTheme.typography.titleMedium,
-                                color = if (activeAction == LugAction.LOCKED) {
-                                    MaterialTheme.colorScheme.secondary
-                                } else {
-                                    MaterialTheme.colorScheme.onSurface
-                                },
-                                modifier = Modifier.testTag("txt_lug_action_status"),
-                            )
-                            Text(
-                                text = stringResource(R.string.workbench_next_star_lug, star.nextLugIndex + 1),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-
-                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            OutlinedButton(
-                                onClick = onAdvanceStar,
-                                modifier = Modifier
-                                    .heightIn(min = 48.dp)
-                                    .testTag("btn_advance_star"),
-                            ) {
-                                Text(stringResource(R.string.workbench_step_star))
-                            }
-                            IconButton(
-                                onClick = onClearLugs,
-                                modifier = Modifier
-                                    .size(48.dp)
-                                    .testTag("btn_clear_lugs"),
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Refresh,
-                                    contentDescription = stringResource(R.string.workbench_clear_lugs),
-                                )
-                            }
-                        }
-                    }
-
-                    // 3-up Telemetry Row: Target, Spread, Bessel (0,1)/(1,1)
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Column {
-                            Text(
-                                text = stringResource(R.string.workbench_target_label),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            Text(
-                                text = stringResource(R.string.workbench_hz_format, targetHz),
-                                style = TabularMonoMedium,
-                            )
-                        }
-                        Column {
-                            Text(
-                                text = stringResource(R.string.workbench_spread_label),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            Text(
-                                text = star.spreadHz?.let { stringResource(R.string.workbench_hz_format, it) } ?: "--",
-                                style = TabularMonoMedium,
-                                modifier = Modifier.testTag("txt_lug_spread"),
-                            )
-                        }
-                        Column(horizontalAlignment = Alignment.End) {
-                            Text(
-                                text = stringResource(R.string.workbench_edge_mode_label),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            Text(
-                                text = "${star.lockedCount}/${shell.lugCount}",
-                                style = TabularMonoMedium,
-                                modifier = Modifier.testTag("txt_locked_count"),
-                            )
-                        }
-                    }
-
-                    // Target Hz +/- Stepper
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        IconButton(
-                            onClick = { onAdjustTargetHz(-2.0) },
-                            modifier = Modifier
-                                .size(48.dp)
-                                .testTag("btn_target_minus"),
-                        ) {
-                            Icon(Icons.Default.Remove, contentDescription = "-2 Hz")
-                        }
-                        Text(
-                            text = "${stringResource(R.string.workbench_target_label)}: ${
-                                stringResource(R.string.workbench_hz_format, targetHz)
-                            }",
-                            style = TabularMonoMedium,
-                        )
-                        IconButton(
-                            onClick = { onAdjustTargetHz(2.0) },
-                            modifier = Modifier
-                                .size(48.dp)
-                                .testTag("btn_target_plus"),
-                        ) {
-                            Icon(Icons.Default.Add, contentDescription = "+2 Hz")
-                        }
-                    }
-                }
-            }
+            StarTelemetryCard(
+                shell = shell,
+                star = star,
+                targetHz = targetHz,
+                activeMeasured = lugsHz.getOrNull(star.activeLugIndex),
+                onAdvanceStar = actions.onAdvanceStar,
+                onClearLugs = actions.onClearLugs,
+                onAdjustTargetHz = actions.onAdjustTargetHz,
+            )
         }
 
-        // Lug Count Selector (4/6/8/10/12) + Band Lock Switch
         item {
-            Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        StarPatternSequencer.SUPPORTED_LUG_COUNTS.forEach { count ->
-                            FilterChip(
-                                selected = shell.lugCount == count,
-                                onClick = { onSetLugCount(count) },
-                                label = {
-                                    Text(
-                                        text = stringResource(R.string.lugs_count_label, count),
-                                        style = TabularMonoSmall,
-                                    )
-                                },
-                                modifier = Modifier
-                                    .heightIn(min = 48.dp)
-                                    .testTag("chip_lugs_$count"),
-                            )
-                        }
-                    }
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Row(
-                            modifier = Modifier.weight(1f),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Lock,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                            )
-                            Spacer(Modifier.width(8.dp))
-                            Column {
-                                Text(
-                                    text = stringResource(R.string.workbench_band_lock),
-                                    style = MaterialTheme.typography.titleMedium,
-                                )
-                                Text(
-                                    text = stringResource(
-                                        R.string.workbench_band_lock_desc,
-                                        shell.bandHalfWidthHz,
-                                    ),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                        }
-                        Switch(
-                            checked = shell.bandLockEnabled,
-                            onCheckedChange = onToggleBandLock,
-                            modifier = Modifier.testTag("switch_band_lock"),
-                        )
-                    }
-
-                    if (!hasMicPermission) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(
-                                text = stringResource(R.string.workbench_permission_rationale),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.weight(1f),
-                            )
-                            Spacer(Modifier.width(8.dp))
-                            TextButton(
-                                onClick = { permissionLauncher.launch(Manifest.permission.RECORD_AUDIO) },
-                                modifier = Modifier.heightIn(min = 48.dp),
-                            ) {
-                                Text(stringResource(R.string.workbench_grant_mic))
-                            }
-                        }
-                    }
-                }
-            }
+            LugConfigAndMicCard(
+                shell = shell,
+                hasMicPermission = hasMicPermission,
+                onSetLugCount = actions.onSetLugCount,
+                onToggleBandLock = actions.onToggleBandLock,
+                onRequestMicPermission = { permissionLauncher.launch(Manifest.permission.RECORD_AUDIO) },
+            )
         }
     }
 
     manualDialogLug?.let { lugIdx ->
-        AlertDialog(
-            onDismissRequest = { manualDialogLug = null },
-            title = {
-                Text(stringResource(R.string.workbench_manual_hz_title, lugIdx + 1))
-            },
-            text = {
-                Column(
-                    modifier = Modifier.semantics { testTagsAsResourceId = true },
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    OutlinedTextField(
-                        value = manualHzInput,
-                        onValueChange = { manualHzInput = it },
-                        label = { Text(stringResource(R.string.workbench_manual_hz_hint)) },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                        singleLine = true,
-                        modifier = Modifier.testTag("input_manual_lug_hz"),
-                    )
-                }
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        val parsed = manualHzInput.toDoubleOrNull()
-                        if (parsed != null && parsed in 30.0..500.0) {
-                            onSetManualLugHz(lugIdx, parsed)
-                        }
-                        manualDialogLug = null
-                    },
-                    modifier = Modifier
-                        .semantics { testTagsAsResourceId = true }
-                        .testTag("btn_apply_manual_hz"),
-                ) {
-                    Text(stringResource(R.string.workbench_apply))
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = { manualDialogLug = null },
-                    modifier = Modifier.semantics { testTagsAsResourceId = true },
-                ) {
-                    Text(stringResource(R.string.workbench_cancel))
-                }
+        ManualLugHzDialog(
+            lugIndex = lugIdx,
+            initialText = manualHzInput,
+            onDismiss = { manualDialogLug = null },
+            onApply = { parsed ->
+                actions.onSetManualLugHz(lugIdx, parsed)
+                manualDialogLug = null
             },
         )
     }
+}
+
+@Composable
+private fun ShellSelectorStrip(
+    shells: List<DrumShell>,
+    activeShellId: String,
+    onSelectShell: (String) -> Unit,
+) {
+    LazyRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        items(shells, key = { it.id }) { item ->
+            FilterChip(
+                selected = item.id == activeShellId,
+                onClick = { onSelectShell(item.id) },
+                label = { Text(item.name, maxLines = 1) },
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("chip_shell_${item.shellType.name.lowercase()}_${item.diameterInches}"),
+            )
+        }
+    }
+}
+
+@Composable
+private fun HeadSideRow(
+    headSide: HeadSide,
+    onSetHeadSide: (HeadSide) -> Unit,
+) {
+    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+        SegmentedButton(
+            selected = headSide == HeadSide.BATTER,
+            onClick = { onSetHeadSide(HeadSide.BATTER) },
+            shape = SegmentedButtonDefaults.itemShape(0, 2),
+            modifier = Modifier.testTag("btn_side_batter"),
+        ) {
+            Text(stringResource(R.string.mode_batter), maxLines = 1)
+        }
+        SegmentedButton(
+            selected = headSide == HeadSide.RESONANT,
+            onClick = { onSetHeadSide(HeadSide.RESONANT) },
+            shape = SegmentedButtonDefaults.itemShape(1, 2),
+            modifier = Modifier.testTag("btn_side_resonant"),
+        ) {
+            Text(stringResource(R.string.mode_resonant), maxLines = 1)
+        }
+    }
+}
+
+@Composable
+private fun WorkbenchPrimaryButtons(
+    isListeningMic: Boolean,
+    activeLugNumber: Int,
+    onMicClick: () -> Unit,
+    onStrikeSample: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Button(
+            onClick = onMicClick,
+            colors = if (isListeningMic) {
+                ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
+            } else {
+                ButtonDefaults.buttonColors()
+            },
+            modifier = Modifier
+                .weight(1f)
+                .heightIn(min = 48.dp)
+                .testTag("btn_toggle_mic"),
+        ) {
+            Icon(
+                imageVector = if (isListeningMic) Icons.Default.MicOff else Icons.Default.Mic,
+                contentDescription = null,
+            )
+            Spacer(Modifier.width(6.dp))
+            Text(
+                text = if (isListeningMic) {
+                    stringResource(R.string.workbench_mic_stop)
+                } else {
+                    stringResource(R.string.workbench_mic_listen)
+                },
+                maxLines = 1,
+            )
+        }
+
+        OutlinedButton(
+            onClick = onStrikeSample,
+            modifier = Modifier
+                .weight(1f)
+                .heightIn(min = 48.dp)
+                .testTag("btn_strike_sample"),
+        ) {
+            Icon(Icons.Default.TouchApp, contentDescription = null)
+            Spacer(Modifier.width(6.dp))
+            Text(
+                text = stringResource(R.string.workbench_tap_sample, activeLugNumber),
+                maxLines = 1,
+            )
+        }
+    }
+}
+
+@Composable
+private fun StarTelemetryCard(
+    shell: DrumShell,
+    star: StarSequenceStatus,
+    targetHz: Double,
+    activeMeasured: Double?,
+    onAdvanceStar: () -> Unit,
+    onClearLugs: () -> Unit,
+    onAdjustTargetHz: (Double) -> Unit,
+) {
+    val activeAction = StarPatternSequencer.classifyLug(activeMeasured, targetHz)
+    val statusText = when (activeAction) {
+        LugAction.LOCKED -> stringResource(R.string.workbench_lug_locked)
+        LugAction.TIGHTEN -> stringResource(R.string.workbench_lug_tighten)
+        LugAction.LOOSEN -> stringResource(R.string.workbench_lug_loosen)
+        LugAction.UNMEASURED -> stringResource(R.string.workbench_lug_unmeasured, star.activeLugIndex + 1)
+    }
+
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = statusText,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = if (activeAction == LugAction.LOCKED) {
+                            MaterialTheme.colorScheme.secondary
+                        } else {
+                            MaterialTheme.colorScheme.onSurface
+                        },
+                        modifier = Modifier.testTag("txt_lug_action_status"),
+                    )
+                    Text(
+                        text = stringResource(R.string.workbench_next_star_lug, star.nextLugIndex + 1),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    OutlinedButton(
+                        onClick = onAdvanceStar,
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .testTag("btn_advance_star"),
+                    ) {
+                        Text(stringResource(R.string.workbench_step_star))
+                    }
+                    IconButton(
+                        onClick = onClearLugs,
+                        modifier = Modifier
+                            .size(48.dp)
+                            .testTag("btn_clear_lugs"),
+                    ) {
+                        Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.workbench_clear_lugs))
+                    }
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                MetricColumn(
+                    label = stringResource(R.string.workbench_target_label),
+                    value = stringResource(R.string.workbench_hz_format, targetHz),
+                )
+                MetricColumn(
+                    label = stringResource(R.string.workbench_spread_label),
+                    value = star.spreadHz?.let { stringResource(R.string.workbench_hz_format, it) } ?: "--",
+                    valueTag = "txt_lug_spread",
+                )
+                MetricColumn(
+                    label = stringResource(R.string.workbench_edge_mode_label),
+                    value = "${star.lockedCount}/${shell.lugCount}",
+                    valueTag = "txt_locked_count",
+                    alignEnd = true,
+                )
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                IconButton(
+                    onClick = { onAdjustTargetHz(-2.0) },
+                    modifier = Modifier
+                        .size(48.dp)
+                        .testTag("btn_target_minus"),
+                ) {
+                    Icon(Icons.Default.Remove, contentDescription = "-2 Hz")
+                }
+                Text(
+                    text = "${stringResource(R.string.workbench_target_label)}: ${
+                        stringResource(R.string.workbench_hz_format, targetHz)
+                    }",
+                    style = TabularMonoMedium,
+                )
+                IconButton(
+                    onClick = { onAdjustTargetHz(2.0) },
+                    modifier = Modifier
+                        .size(48.dp)
+                        .testTag("btn_target_plus"),
+                ) {
+                    Icon(Icons.Default.Add, contentDescription = "+2 Hz")
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MetricColumn(
+    label: String,
+    value: String,
+    valueTag: String? = null,
+    alignEnd: Boolean = false,
+) {
+    Column(horizontalAlignment = if (alignEnd) Alignment.End else Alignment.Start) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            text = value,
+            style = TabularMonoMedium,
+            modifier = if (valueTag != null) Modifier.testTag(valueTag) else Modifier,
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun LugConfigAndMicCard(
+    shell: DrumShell,
+    hasMicPermission: Boolean,
+    onSetLugCount: (Int) -> Unit,
+    onToggleBandLock: (Boolean) -> Unit,
+    onRequestMicPermission: () -> Unit,
+) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                StarPatternSequencer.SUPPORTED_LUG_COUNTS.forEach { count ->
+                    FilterChip(
+                        selected = shell.lugCount == count,
+                        onClick = { onSetLugCount(count) },
+                        label = {
+                            Text(
+                                text = stringResource(R.string.lugs_count_label, count),
+                                style = TabularMonoSmall,
+                            )
+                        },
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .testTag("chip_lugs_$count"),
+                    )
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Row(
+                    modifier = Modifier.weight(1f),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Lock,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Column {
+                        Text(
+                            text = stringResource(R.string.workbench_band_lock),
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                        Text(
+                            text = stringResource(R.string.workbench_band_lock_desc, shell.bandHalfWidthHz),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+                Switch(
+                    checked = shell.bandLockEnabled,
+                    onCheckedChange = onToggleBandLock,
+                    modifier = Modifier.testTag("switch_band_lock"),
+                )
+            }
+
+            if (!hasMicPermission) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = stringResource(R.string.workbench_permission_rationale),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    TextButton(
+                        onClick = onRequestMicPermission,
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) {
+                        Text(stringResource(R.string.workbench_grant_mic))
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ManualLugHzDialog(
+    lugIndex: Int,
+    initialText: String,
+    onDismiss: () -> Unit,
+    onApply: (Double) -> Unit,
+) {
+    var manualHzInput by rememberSaveable(lugIndex, initialText) { mutableStateOf(initialText) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.workbench_manual_hz_title, lugIndex + 1)) },
+        text = {
+            Column(
+                modifier = Modifier.semantics { testTagsAsResourceId = true },
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                OutlinedTextField(
+                    value = manualHzInput,
+                    onValueChange = { manualHzInput = it },
+                    label = { Text(stringResource(R.string.workbench_manual_hz_hint)) },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    singleLine = true,
+                    modifier = Modifier.testTag("input_manual_lug_hz"),
+                )
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = {
+                    val parsed = manualHzInput.toDoubleOrNull()
+                    if (parsed != null && parsed in 30.0..500.0) {
+                        onApply(parsed)
+                    } else {
+                        onDismiss()
+                    }
+                },
+                modifier = Modifier
+                    .semantics { testTagsAsResourceId = true }
+                    .testTag("btn_apply_manual_hz"),
+            ) {
+                Text(stringResource(R.string.workbench_apply))
+            }
+        },
+        dismissButton = {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.semantics { testTagsAsResourceId = true },
+            ) {
+                Text(stringResource(R.string.workbench_cancel))
+            }
+        },
+    )
 }

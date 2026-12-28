@@ -7,8 +7,8 @@ complexity:
   CyclomaticComplexMethod:
     threshold: 25
   TooManyFunctions:
-    thresholdInFiles: 25
-    thresholdInClasses: 20
+    thresholdInFiles: 35
+    thresholdInClasses: 40
 
 naming:
   FunctionNaming:

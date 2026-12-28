@@ -23,15 +23,15 @@ object CsvAndReportExporter {
 
     private val formulaTriggers = charArrayOf('=', '+', '-', '@', '\t', '\r')
 
-    fun sanitizeCsvCell(raw: String): String {
+    private fun startsWithFormulaTrigger(raw: String): Boolean {
+        if (raw.isEmpty()) return false
         val trimmedLeading = raw.trimStart()
-        val safe = if (raw.isNotEmpty() && (raw[0] in formulaTriggers ||
-                (trimmedLeading.isNotEmpty() && trimmedLeading[0] in formulaTriggers))
-        ) {
-            "'$raw"
-        } else {
-            raw
-        }
+        return raw[0] in formulaTriggers ||
+            (trimmedLeading.isNotEmpty() && trimmedLeading[0] in formulaTriggers)
+    }
+
+    fun sanitizeCsvCell(raw: String): String {
+        val safe = if (startsWithFormulaTrigger(raw)) "'$raw" else raw
         val escaped = safe.replace("\"", "\"\"")
         return "\"$escaped\""
     }

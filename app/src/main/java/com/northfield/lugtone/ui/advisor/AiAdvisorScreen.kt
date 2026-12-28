@@ -50,13 +50,14 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.northfield.lugtone.R
+import com.northfield.lugtone.data.ai.AiTuningAdvice
+import com.northfield.lugtone.data.ai.ShellTargetRecommendation
 import com.northfield.lugtone.domain.model.GenrePreset
 import com.northfield.lugtone.ui.LugToneUiState
 import com.northfield.lugtone.ui.theme.TabularMonoMedium
 import com.northfield.lugtone.ui.theme.TabularMonoSmall
 import java.util.Locale
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AiAdvisorScreen(
     state: LugToneUiState,
@@ -87,12 +88,9 @@ fun AiAdvisorScreen(
 
     val photoPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia(),
-    ) { uri ->
-        photoUriString = uri?.toString()
-    }
+    ) { uri -> photoUriString = uri?.toString() }
 
-    val selectedGenre = GenrePreset.entries.firstOrNull { it.id == selectedGenreId }
-        ?: GenrePreset.MODERN_ROCK
+    val selectedGenre = GenrePreset.entries.firstOrNull { it.id == selectedGenreId } ?: GenrePreset.MODERN_ROCK
 
     LazyColumn(
         modifier = modifier
@@ -101,225 +99,256 @@ fun AiAdvisorScreen(
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                    text = stringResource(R.string.ai_advisor_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                )
-                Text(
-                    text = stringResource(R.string.ai_advisor_subtitle),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
+        item { AiAdvisorHeader() }
 
         if (!state.isPro) {
-            item {
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.ai_pro_gate_title),
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        )
-                        Text(
-                            text = stringResource(R.string.ai_pro_gate_desc),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        )
-                        Button(
-                            onClick = onNavigateToPro,
-                            modifier = Modifier
-                                .heightIn(min = 48.dp)
-                                .testTag("btn_ai_unlock_pro"),
-                        ) {
-                            Text(stringResource(R.string.ai_unlock_pro))
-                        }
-                    }
-                }
-            }
+            item { AiProGateCard(onNavigateToPro = onNavigateToPro) }
         }
 
         item {
-            Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.ai_genre_label),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        GenrePreset.entries.forEach { preset ->
-                            FilterChip(
-                                selected = preset.id == selectedGenreId,
-                                onClick = { selectedGenreId = preset.id },
-                                label = { Text(preset.displayName) },
-                                modifier = Modifier
-                                    .heightIn(min = 48.dp)
-                                    .testTag("chip_ai_genre_${preset.id}"),
-                            )
-                        }
-                    }
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        OutlinedButton(
-                            onClick = {
-                                photoPickerLauncher.launch(
-                                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
-                                )
-                            },
-                            modifier = Modifier
-                                .heightIn(min = 48.dp)
-                                .testTag("btn_pick_head_photo"),
-                        ) {
-                            Icon(Icons.Default.PhotoLibrary, contentDescription = null)
-                            Spacer(Modifier.width(6.dp))
-                            Text(stringResource(R.string.ai_pick_photo))
-                        }
-
-                        if (photoUriString != null) {
-                            TextButton(
-                                onClick = { photoUriString = null },
-                                modifier = Modifier.heightIn(min = 48.dp),
-                            ) {
-                                Text(stringResource(R.string.ai_clear_photo))
-                            }
-                        }
-                    }
-
-                    if (photoUriString != null) {
-                        Text(
-                            text = stringResource(R.string.ai_photo_attached),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.secondary,
-                        )
-                    }
-
-                    OutlinedTextField(
-                        value = problemNotes,
-                        onValueChange = { problemNotes = it },
-                        label = { Text(stringResource(R.string.ai_problem_hint)) },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("input_ai_problem"),
-                    )
-
-                    Button(
-                        onClick = {
-                            if (state.isPro) {
-                                onAnalyzeKit(selectedGenre, problemNotes, decodedBitmap)
-                            } else {
-                                onNavigateToPro()
-                            }
-                        },
-                        enabled = !state.isAiAnalyzing,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_run_ai_advisor"),
-                    ) {
-                        if (state.isAiAnalyzing) {
-                            CircularProgressIndicator(strokeWidth = 2.dp)
-                            Spacer(Modifier.width(8.dp))
-                            Text(stringResource(R.string.ai_analyzing))
-                        } else {
-                            Icon(Icons.Default.AutoAwesome, contentDescription = null)
-                            Spacer(Modifier.width(8.dp))
-                            Text(stringResource(R.string.ai_analyze_cta))
-                        }
-                    }
-                }
-            }
+            AiInputCard(
+                selectedGenreId = selectedGenreId,
+                onSelectGenre = { selectedGenreId = it },
+                problemNotes = problemNotes,
+                onNotesChange = { problemNotes = it },
+                hasPhoto = photoUriString != null,
+                isAnalyzing = state.isAiAnalyzing,
+                onPickPhoto = {
+                    photoPickerLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                },
+                onClearPhoto = { photoUriString = null },
+                onRunAnalysis = {
+                    if (state.isPro) onAnalyzeKit(selectedGenre, problemNotes, decodedBitmap)
+                    else onNavigateToPro()
+                },
+            )
         }
 
         state.aiAdvice?.let { advice ->
-            item {
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+            item { AiResultSummaryCard(advice = advice, onApplyAdvice = onApplyAdvice) }
+            items(advice.recommendations, key = { it.shellId }) { rec ->
+                AiRecommendationRow(rec = rec)
+            }
+        }
+    }
+}
+
+@Composable
+private fun AiAdvisorHeader() {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(text = stringResource(R.string.ai_advisor_title), style = MaterialTheme.typography.headlineSmall)
+        Text(
+            text = stringResource(R.string.ai_advisor_subtitle),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun AiProGateCard(onNavigateToPro: () -> Unit) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.ai_pro_gate_title),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+            Text(
+                text = stringResource(R.string.ai_pro_gate_desc),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+            Button(
+                onClick = onNavigateToPro,
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_ai_unlock_pro"),
+            ) {
+                Text(stringResource(R.string.ai_unlock_pro))
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AiInputCard(
+    selectedGenreId: String,
+    onSelectGenre: (String) -> Unit,
+    problemNotes: String,
+    onNotesChange: (String) -> Unit,
+    hasPhoto: Boolean,
+    isAnalyzing: Boolean,
+    onPickPhoto: () -> Unit,
+    onClearPhoto: () -> Unit,
+    onRunAnalysis: () -> Unit,
+) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(text = stringResource(R.string.ai_genre_label), style = MaterialTheme.typography.titleMedium)
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                GenrePreset.entries.forEach { preset ->
+                    FilterChip(
+                        selected = preset.id == selectedGenreId,
+                        onClick = { onSelectGenre(preset.id) },
+                        label = { Text(preset.displayName) },
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .testTag("chip_ai_genre_${preset.id}"),
+                    )
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                OutlinedButton(
+                    onClick = onPickPhoto,
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("card_ai_result"),
+                        .heightIn(min = 48.dp)
+                        .testTag("btn_pick_head_photo"),
                 ) {
-                    Column(
-                        modifier = Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    Icon(Icons.Default.PhotoLibrary, contentDescription = null)
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(R.string.ai_pick_photo))
+                }
+
+                if (hasPhoto) {
+                    TextButton(
+                        onClick = onClearPhoto,
+                        modifier = Modifier.heightIn(min = 48.dp),
                     ) {
-                        Text(
-                            text = advice.summary,
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.onSecondaryContainer,
-                        )
-                        Text(
-                            text = advice.buzzDiagnostics,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSecondaryContainer,
-                        )
-                        Button(
-                            onClick = onApplyAdvice,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(min = 48.dp)
-                                .testTag("btn_apply_ai_targets"),
-                        ) {
-                            Icon(Icons.Default.CheckCircle, contentDescription = null)
-                            Spacer(Modifier.width(6.dp))
-                            Text(stringResource(R.string.ai_apply_targets))
-                        }
+                        Text(stringResource(R.string.ai_clear_photo))
                     }
                 }
             }
 
-            items(advice.recommendations, key = { it.shellId }) { rec ->
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                        ) {
-                            Text(rec.shellName, style = MaterialTheme.typography.titleMedium)
-                            Text(
-                                text = "B ${String.format(Locale.US, "%.1f", rec.batterHz)} / R ${
-                                    String.format(Locale.US, "%.1f", rec.resoHz)
-                                } Hz",
-                                style = TabularMonoMedium,
-                                color = MaterialTheme.colorScheme.primary,
-                            )
-                        }
-                        if (rec.rationale.isNotBlank()) {
-                            Text(
-                                text = rec.rationale,
-                                style = TabularMonoSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                    }
+            if (hasPhoto) {
+                Text(
+                    text = stringResource(R.string.ai_photo_attached),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.secondary,
+                )
+            }
+
+            OutlinedTextField(
+                value = problemNotes,
+                onValueChange = onNotesChange,
+                label = { Text(stringResource(R.string.ai_problem_hint)) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("input_ai_problem"),
+            )
+
+            Button(
+                onClick = onRunAnalysis,
+                enabled = !isAnalyzing,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_run_ai_advisor"),
+            ) {
+                if (isAnalyzing) {
+                    CircularProgressIndicator(strokeWidth = 2.dp)
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.ai_analyzing))
+                } else {
+                    Icon(Icons.Default.AutoAwesome, contentDescription = null)
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.ai_analyze_cta))
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AiResultSummaryCard(
+    advice: AiTuningAdvice,
+    onApplyAdvice: () -> Unit,
+) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("card_ai_result"),
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = advice.summary,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSecondaryContainer,
+            )
+            Text(
+                text = advice.buzzDiagnostics,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSecondaryContainer,
+            )
+            Button(
+                onClick = onApplyAdvice,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_apply_ai_targets"),
+            ) {
+                Icon(Icons.Default.CheckCircle, contentDescription = null)
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.ai_apply_targets))
+            }
+        }
+    }
+}
+
+@Composable
+private fun AiRecommendationRow(rec: ShellTargetRecommendation) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(rec.shellName, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = "B ${String.format(Locale.US, "%.1f", rec.batterHz)} / R ${
+                        String.format(Locale.US, "%.1f", rec.resoHz)
+                    } Hz",
+                    style = TabularMonoMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+            if (rec.rationale.isNotBlank()) {
+                Text(
+                    text = rec.rationale,
+                    style = TabularMonoSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
     }

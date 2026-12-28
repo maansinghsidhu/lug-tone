@@ -101,10 +101,11 @@ class LugToneAiAdvisor(private val context: Context) {
             }
             appendLine("Measured kit JSON:")
             appendLine(kitJson)
-            appendLine(
-                "Return ONLY valid JSON matching: " +
-                    """{"summary":"...","buzzDiagnostics":"...","recommendations":[{"shellId":"...","shellName":"...","batterHz":215.0,"resoHz":290.0,"rationale":"..."}]}""",
-            )
+            val schemaPrompt =
+                """{"summary":"...","buzzDiagnostics":"...",""" +
+                    """"recommendations":[{"shellId":"...","shellName":"...",""" +
+                    """"batterHz":215.0,"resoHz":290.0,"rationale":"..."}]}"""
+            appendLine("Return ONLY valid JSON matching: $schemaPrompt")
             appendLine("Use the exact shellId values provided in the input JSON. Keep Hz realistic (45..420 Hz).")
         }
 
@@ -140,11 +141,18 @@ class LugToneAiAdvisor(private val context: Context) {
 
         val recommendations = kit.shells.sortedBy { it.sortOrder }.map { shell ->
             val (batter, reso, rationale) = when (shell.shellType) {
-                ShellType.SNARE -> Triple(
-                    genre.snareBatterHz,
-                    genre.snareResoHz,
-                    "Crisp wire sensitivity with +${String.format(Locale.US, "%.0f", genre.snareResoHz - genre.snareBatterHz)} Hz reso offset.",
-                )
+                ShellType.SNARE -> {
+                    val offsetHz = String.format(
+                        Locale.US,
+                        "%.0f",
+                        genre.snareResoHz - genre.snareBatterHz,
+                    )
+                    Triple(
+                        genre.snareBatterHz,
+                        genre.snareResoHz,
+                        "Crisp wire sensitivity with +$offsetHz Hz reso offset.",
+                    )
+                }
                 ShellType.KICK -> Triple(
                     genre.kickBatterHz,
                     genre.kickResoHz,
@@ -176,12 +184,15 @@ class LugToneAiAdvisor(private val context: Context) {
         }
 
         val photoNote = if (hasPhoto) "Head photo inspection queued for cloud verification; " else ""
-        val buzzTip = if (userNotes.contains("buzz", ignoreCase = true) ||
+        val buzzTip = if (
+            userNotes.contains("buzz", ignoreCase = true) ||
             userNotes.contains("snare", ignoreCase = true)
         ) {
-            "Detune the 4 lugs flanking the snare bed by -4 Hz on the resonant side and shift rack tom #1 by +6 Hz away from snare fundamental."
+            "Detune the 4 lugs flanking the snare bed by -4 Hz on the resonant side " +
+                "and shift rack tom #1 by +6 Hz away from snare fundamental."
         } else {
-            "Offset the 12\" tom fundamental by >= 14% from the snare batter (0,1) mode and seat lugs in star order to eliminate sympathetic wire buzz."
+            "Offset the 12\" tom fundamental by >= 14% from the snare batter (0,1) mode " +
+                "and seat lugs in star order to eliminate sympathetic wire buzz."
         }
 
         return AiTuningAdvice(
