@@ -21,13 +21,12 @@ abstract class LugToneDatabase : RoomDatabase() {
         @Volatile
         private var instance: LugToneDatabase? = null
 
-        fun getInstance(context: Context): LugToneDatabase =
-            instance ?: synchronized(this) {
-                instance ?: Room.databaseBuilder(
-                    context.applicationContext,
-                    LugToneDatabase::class.java,
-                    "lug_tone.db",
-                ).build().also { instance = it }
-            }
+        fun getInstance(context: Context): LugToneDatabase = instance ?: synchronized(this) {
+            instance ?: Room.databaseBuilder(
+                context.applicationContext,
+                LugToneDatabase::class.java,
+                "lug_tone.db",
+            ).build().also { instance = it }
+        }
     }
 }

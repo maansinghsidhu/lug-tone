@@ -134,9 +134,14 @@ spotless {
         target("src/**/*.kt")
         ktlint("1.4.1").editorConfigOverride(
             mapOf(
+                "max_line_length" to "140",
                 "ktlint_function_naming_ignore_when_annotated_with" to "Composable",
                 "ktlint_standard_backing-property-naming" to "disabled",
                 "ktlint_standard_function-naming" to "disabled",
+                "ktlint_standard_function-signature" to "disabled",
+                "ktlint_standard_multiline-expression-closing" to "disabled",
+                "ktlint_standard_argument-list-wrapping" to "disabled",
+                "ktlint_standard_parameter-list-wrapping" to "disabled",
             ),
         )
     }

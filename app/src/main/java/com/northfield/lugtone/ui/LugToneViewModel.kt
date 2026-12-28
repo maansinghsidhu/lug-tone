@@ -424,8 +424,7 @@ class LugToneViewModel @JvmOverloads constructor(
         return PdfTuningCardWriter.writeKitPdf(getApplication(), kit, uiState.value.intervalRows)
     }
 
-    fun exportJsonBackup(): String =
-        CsvAndReportExporter.encodeBackupJson(uiState.value.kits, uiState.value.driftLogs)
+    fun exportJsonBackup(): String = CsvAndReportExporter.encodeBackupJson(uiState.value.kits, uiState.value.driftLogs)
 
     fun importJsonBackup(rawJson: String) {
         viewModelScope.launch {

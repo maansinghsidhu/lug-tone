@@ -334,8 +334,9 @@ class KitRepository(private val dao: LugToneDao) {
         ).map { it.toEntity() }
     }
 
-    private fun resizeLugs(existing: List<Double?>, newCount: Int): List<Double?> =
-        List(newCount) { idx -> existing.getOrNull(idx) }
+    private fun resizeLugs(existing: List<Double?>, newCount: Int): List<Double?> = List(newCount) { idx ->
+        existing.getOrNull(idx)
+    }
 
     private fun DrumShellEntity.toDomain(): DrumShell {
         val batter = runCatching { Json.decodeFromString(listSerializer, batterLugsJson) }

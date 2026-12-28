@@ -51,11 +51,9 @@ data class DrumShell(
     val bandHalfWidthHz: Double = 35.0,
     val updatedAt: Long = 0L,
 ) {
-    fun targetHzFor(side: HeadSide): Double =
-        if (side == HeadSide.BATTER) batterTargetHz else resoTargetHz
+    fun targetHzFor(side: HeadSide): Double = if (side == HeadSide.BATTER) batterTargetHz else resoTargetHz
 
-    fun lugsFor(side: HeadSide): List<Double?> =
-        if (side == HeadSide.BATTER) batterLugsHz else resoLugsHz
+    fun lugsFor(side: HeadSide): List<Double?> = if (side == HeadSide.BATTER) batterLugsHz else resoLugsHz
 }
 
 @Serializable

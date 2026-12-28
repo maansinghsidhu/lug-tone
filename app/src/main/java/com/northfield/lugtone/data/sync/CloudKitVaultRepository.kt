@@ -38,14 +38,13 @@ class CloudKitVaultRepository(private val context: Context) {
     private val _accountState = MutableStateFlow(loadInitialAccountState())
     val accountState: StateFlow<CloudAccountState> = _accountState.asStateFlow()
 
-    private fun isFirebaseAvailable(): Boolean =
-        FirebaseApp.getApps(context).isNotEmpty()
+    private fun isFirebaseAvailable(): Boolean = FirebaseApp.getApps(context).isNotEmpty()
 
     private fun tenantAuth(): FirebaseAuth? {
         if (!isFirebaseAvailable()) return null
         return runCatching {
             FirebaseAuth.getInstance().apply {
-                tenantId = BuildConfig.FIREBASE_TENANT_ID
+                setTenantId(BuildConfig.FIREBASE_TENANT_ID)
             }
         }.getOrNull()
     }

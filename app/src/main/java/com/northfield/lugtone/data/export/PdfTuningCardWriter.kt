@@ -26,7 +26,7 @@ object PdfTuningCardWriter {
         runCatching {
             val exportDir = File(context.cacheDir, "exports").apply { mkdirs() }
             val safeName = kit.name.replace(Regex("[^A-Za-z0-9_-]"), "_").take(32)
-            val outFile = File(exportDir, "LugTone_${safeName}.pdf")
+            val outFile = File(exportDir, "LugTone_$safeName.pdf")
 
             val doc = PdfDocument()
             val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()

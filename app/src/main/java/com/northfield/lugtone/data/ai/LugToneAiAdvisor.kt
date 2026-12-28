@@ -4,7 +4,6 @@ import android.content.Context
 import android.graphics.Bitmap
 import com.google.firebase.Firebase
 import com.google.firebase.FirebaseApp
-import com.google.firebase.ai.GenerativeBackend
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.content
 import com.northfield.lugtone.domain.model.DrumKit
@@ -110,8 +109,7 @@ class LugToneAiAdvisor(private val context: Context) {
         }
 
         val liveResult = runCatching {
-            val model = Firebase.ai(backend = GenerativeBackend.googleAI())
-                .generativeModel(modelName = "gemini-2.5-flash")
+            val model = Firebase.ai.generativeModel(modelName = "gemini-2.5-flash")
             val response = model.generateContent(
                 content {
                     if (headPhoto != null) {
