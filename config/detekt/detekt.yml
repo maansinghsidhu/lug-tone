@@ -1,6 +1,3 @@
-buildUponDefaultConfig: true
-allRules: false
-
 complexity:
   LongMethod:
     threshold: 160
