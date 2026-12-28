@@ -1,0 +1,48 @@
+appId: com.northfield.lugtone
+name: Kit Interval Matrix, Pro Preview & AI Advisor
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "nav_kit_matrix"
+- assertVisible:
+    id: "card_interval_shell_snare_14"
+- assertVisible:
+    id: "btn_share_csv"
+- tapOn:
+    id: "nav_settings"
+- scrollUntilVisible:
+    element:
+      id: "switch_pro_preview"
+    direction: DOWN
+- tapOn:
+    id: "switch_pro_preview"
+- tapOn:
+    id: "nav_kit_matrix"
+- tapOn:
+    id: "btn_new_kit"
+- tapOn:
+    id: "input_new_kit_name"
+- inputText: "Maple Bebop Club"
+- hideKeyboard
+- tapOn:
+    id: "input_new_kit_venue"
+- inputText: "Vanguard"
+- hideKeyboard
+- tapOn:
+    id: "btn_confirm_new_kit"
+- tapOn:
+    id: "nav_ai_advisor"
+- scrollUntilVisible:
+    element:
+      id: "btn_run_ai_advisor"
+    direction: DOWN
+- tapOn:
+    id: "btn_run_ai_advisor"
+- assertVisible:
+    id: "card_ai_result"
+- tapOn:
+    id: "btn_apply_ai_targets"
+- assertVisible:
+    id: "kit_matrix_list"
+- takeScreenshot: "03-kit-interval-pro"

@@ -35,7 +35,7 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         val shellParam = intent.data?.getQueryParameter("shell")
         if (!shellParam.isNullOrBlank()) {
-            viewModel.handleShortcutShellType(shellParam)
+            viewModel.queueShortcutNavigation(shellParam)
         }
     }
 

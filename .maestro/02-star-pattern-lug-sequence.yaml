@@ -1,0 +1,29 @@
+appId: com.northfield.lugtone
+name: Star-Pattern Lug Sequence & Band Lock
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "radial_drumhead_canvas"
+- tapOn:
+    id: "chip_shell_rack_tom_10"
+- tapOn:
+    id: "btn_strike_sample"
+- tapOn:
+    id: "btn_advance_star"
+- tapOn:
+    id: "btn_advance_star"
+- tapOn:
+    id: "btn_side_resonant"
+- tapOn:
+    id: "btn_target_plus"
+- swipe:
+    start: "8%, 75%"
+    end: "8%, 30%"
+- assertVisible:
+    id: "chip_lugs_8"
+- tapOn:
+    id: "chip_lugs_8"
+- assertVisible:
+    id: "switch_band_lock"
+- takeScreenshot: "02-star-pattern-sequence"

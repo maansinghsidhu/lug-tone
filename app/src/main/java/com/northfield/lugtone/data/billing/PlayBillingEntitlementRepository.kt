@@ -13,6 +13,7 @@ import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
+import com.northfield.lugtone.BuildConfig
 import com.northfield.lugtone.data.local.LugTonePreferencesRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -75,7 +76,7 @@ class PlayBillingEntitlementRepository(
 
         BillingUiState(
             isPlayProActive = livePro,
-            isProPreviewActive = prefs.proPreviewEnabled,
+            isProPreviewActive = BuildConfig.DEBUG && prefs.proPreviewEnabled,
             hasPendingPurchase = pending,
             formattedPrices = prices,
             statusMessage = message,
@@ -131,7 +132,7 @@ class PlayBillingEntitlementRepository(
         }
     }
 
-    fun refreshPurchases() {
+    fun refreshPurchases(userInitiated: Boolean = false) {
         val client = billingClient ?: return
         if (!client.isReady) {
             connectAndRefresh()
@@ -151,7 +152,7 @@ class PlayBillingEntitlementRepository(
                     if (subsResult.responseCode == BillingClient.BillingResponseCode.OK) addAll(subsPurchases)
                     if (inappResult.responseCode == BillingClient.BillingResponseCode.OK) addAll(inappPurchases)
                 }
-                applyPurchases(all)
+                applyPurchases(all, userInitiated)
             }
         }
     }
@@ -189,7 +190,7 @@ class PlayBillingEntitlementRepository(
 
     fun restorePurchases() {
         statusMessage.value = "Checking Google Play purchases…"
-        refreshPurchases()
+        refreshPurchases(userInitiated = true)
     }
 
     suspend fun setProPreviewEnabled(enabled: Boolean) {
@@ -208,11 +209,9 @@ class PlayBillingEntitlementRepository(
     override fun onPurchasesUpdated(result: BillingResult, purchases: MutableList<Purchase>?) {
         when (result.responseCode) {
             BillingClient.BillingResponseCode.OK -> {
-                if (!purchases.isNullOrEmpty()) {
-                    applyPurchases(purchases)
-                } else {
-                    refreshPurchases()
-                }
+                purchases?.filter { it.purchaseState == Purchase.PurchaseState.PURCHASED && !it.isAcknowledged }
+                    ?.forEach(::acknowledgePurchase)
+                refreshPurchases(userInitiated = true)
             }
             BillingClient.BillingResponseCode.USER_CANCELED -> {
                 statusMessage.value = "Purchase canceled."
@@ -259,7 +258,7 @@ class PlayBillingEntitlementRepository(
         }
     }
 
-    private fun applyPurchases(purchases: List<Purchase>) {
+    private fun applyPurchases(purchases: List<Purchase>, userInitiated: Boolean = false) {
         val validIds = ProPlan.entries.map { it.productId }.toSet()
         var active = false
         var hasPending = false
@@ -278,11 +277,12 @@ class PlayBillingEntitlementRepository(
                 }
             }
         }
+        val wasActive = playProActive.value
         playProActive.value = active
         pendingPurchase.value = hasPending
-        if (active) {
+        if (active && (!wasActive || userInitiated)) {
             statusMessage.value = "LugTone Pro unlocked via Google Play."
-        } else if (hasPending) {
+        } else if (hasPending && userInitiated) {
             statusMessage.value = "Purchase pending Google Play confirmation."
         }
     }

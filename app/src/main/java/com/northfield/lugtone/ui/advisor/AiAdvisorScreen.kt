@@ -337,7 +337,13 @@ private fun AiRecommendationRow(rec: ShellTargetRecommendation) {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text(rec.shellName, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = rec.shellName,
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 8.dp),
+                )
                 Text(
                     text = "B ${String.format(Locale.US, "%.1f", rec.batterHz)} / R ${
                         String.format(Locale.US, "%.1f", rec.resoHz)

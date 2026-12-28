@@ -58,12 +58,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.northfield.lugtone.R
@@ -270,51 +272,95 @@ private fun WorkbenchPrimaryButtons(
     onMicClick: () -> Unit,
     onStrikeSample: () -> Unit,
 ) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Button(
-            onClick = onMicClick,
-            colors = if (isListeningMic) {
-                ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
-            } else {
-                ButtonDefaults.buttonColors()
-            },
-            modifier = Modifier
-                .weight(1f)
-                .heightIn(min = 48.dp)
-                .testTag("btn_toggle_mic"),
+    val stackVertically = LocalConfiguration.current.fontScale >= 1.3f
+    if (stackVertically) {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Icon(
-                imageVector = if (isListeningMic) Icons.Default.MicOff else Icons.Default.Mic,
-                contentDescription = null,
+            MicListenButton(
+                isListeningMic = isListeningMic,
+                onClick = onMicClick,
+                modifier = Modifier.fillMaxWidth(),
             )
-            Spacer(Modifier.width(6.dp))
-            Text(
-                text = if (isListeningMic) {
-                    stringResource(R.string.workbench_mic_stop)
-                } else {
-                    stringResource(R.string.workbench_mic_listen)
-                },
-                maxLines = 1,
+            StrikeSampleButton(
+                activeLugNumber = activeLugNumber,
+                onClick = onStrikeSample,
+                modifier = Modifier.fillMaxWidth(),
             )
         }
+    } else {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            MicListenButton(
+                isListeningMic = isListeningMic,
+                onClick = onMicClick,
+                modifier = Modifier.weight(1f),
+            )
+            StrikeSampleButton(
+                activeLugNumber = activeLugNumber,
+                onClick = onStrikeSample,
+                modifier = Modifier.weight(1f),
+            )
+        }
+    }
+}
 
-        OutlinedButton(
-            onClick = onStrikeSample,
-            modifier = Modifier
-                .weight(1f)
-                .heightIn(min = 48.dp)
-                .testTag("btn_strike_sample"),
-        ) {
-            Icon(Icons.Default.TouchApp, contentDescription = null)
-            Spacer(Modifier.width(6.dp))
-            Text(
-                text = stringResource(R.string.workbench_tap_sample, activeLugNumber),
-                maxLines = 1,
-            )
-        }
+@Composable
+private fun MicListenButton(
+    isListeningMic: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Button(
+        onClick = onClick,
+        colors = if (isListeningMic) {
+            ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
+        } else {
+            ButtonDefaults.buttonColors()
+        },
+        modifier = modifier
+            .heightIn(min = 48.dp)
+            .testTag("btn_toggle_mic"),
+    ) {
+        Icon(
+            imageVector = if (isListeningMic) Icons.Default.MicOff else Icons.Default.Mic,
+            contentDescription = null,
+        )
+        Spacer(Modifier.width(6.dp))
+        Text(
+            text = if (isListeningMic) {
+                stringResource(R.string.workbench_mic_stop)
+            } else {
+                stringResource(R.string.workbench_mic_listen)
+            },
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+@Composable
+private fun StrikeSampleButton(
+    activeLugNumber: Int,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    OutlinedButton(
+        onClick = onClick,
+        modifier = modifier
+            .heightIn(min = 48.dp)
+            .testTag("btn_strike_sample"),
+    ) {
+        Icon(Icons.Default.TouchApp, contentDescription = null)
+        Spacer(Modifier.width(6.dp))
+        Text(
+            text = stringResource(R.string.workbench_tap_sample, activeLugNumber),
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
