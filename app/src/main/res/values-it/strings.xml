@@ -104,7 +104,7 @@
     <string name="prefs_dynamic_color">Colori dinamici Material You</string>
     <string name="prefs_dynamic_color_desc">Usa la palette dello sfondo invece di Rame anodizzato &amp; Acero</string>
     <string name="prefs_haptic_lock">Impulso aptico di precisione</string>
-    <string name="prefs_haptic_lock_desc">Vibra quando un tirante raggiunge ±0,5 Hz dall'obiettivo</string>
+    <string name="prefs_haptic_lock_desc">Vibra quando un tirante raggiunge ±0,5 Hz dall\'obiettivo</string>
     <string name="prefs_a4_reference">Riferimento pitch A4: %1$d Hz</string>
     <string name="prefs_export_json">Esporta backup JSON</string>
     <string name="prefs_import_json">Importa backup JSON</string>
