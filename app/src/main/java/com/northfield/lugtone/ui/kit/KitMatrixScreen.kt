@@ -1,4 +1,8 @@
+@file:OptIn(ExperimentalComposeUiApi::class)
+
 package com.northfield.lugtone.ui.kit
+
+import androidx.compose.ui.ExperimentalComposeUiApi
 
 import android.content.Context
 import android.content.Intent

@@ -1,4 +1,8 @@
+@file:OptIn(ExperimentalComposeUiApi::class)
+
 package com.northfield.lugtone.ui
+
+import androidx.compose.ui.ExperimentalComposeUiApi
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
