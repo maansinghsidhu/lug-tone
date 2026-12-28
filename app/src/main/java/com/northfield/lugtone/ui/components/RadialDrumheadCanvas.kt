@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.sp
 import com.northfield.lugtone.R
 import com.northfield.lugtone.domain.tuning.LugAction
 import com.northfield.lugtone.domain.tuning.StarPatternSequencer
+import com.northfield.lugtone.ui.RadialDrumheadState
 import com.northfield.lugtone.ui.theme.BrandCopperStroke
 import com.northfield.lugtone.ui.theme.BrandEmeraldStroke
 import com.northfield.lugtone.ui.theme.TabularMonoLarge
@@ -54,16 +55,6 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
-
-data class RadialDrumheadState(
-    val lugCount: Int,
-    val lugsHz: List<Double?>,
-    val targetHz: Double,
-    val activeLugIndex: Int,
-    val nextStarLugIndex: Int,
-    val liveDetectedHz: Double,
-    val fundamentalHz: Double,
-)
 
 /**
  * Signature bespoke Compose Canvas control:

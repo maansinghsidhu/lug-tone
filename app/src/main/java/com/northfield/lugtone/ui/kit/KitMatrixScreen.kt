@@ -56,24 +56,13 @@ import com.northfield.lugtone.domain.model.DrumKit
 import com.northfield.lugtone.domain.model.GenrePreset
 import com.northfield.lugtone.domain.model.HeadDriftLog
 import com.northfield.lugtone.domain.model.KitIntervalRow
+import com.northfield.lugtone.ui.KitMatrixActions
 import com.northfield.lugtone.ui.LugToneUiState
 import com.northfield.lugtone.ui.theme.TabularMonoMedium
 import com.northfield.lugtone.ui.theme.TabularMonoSmall
 import kotlinx.coroutines.launch
 import java.io.File
 import java.util.Locale
-
-data class KitMatrixActions(
-    val onSelectKit: (String) -> Unit,
-    val onSelectShellAndTune: (String) -> Unit,
-    val onCreateKit: (String, String, GenrePreset) -> Unit,
-    val onDeleteKit: (String) -> Unit,
-    val onAddDriftLog: (String, String) -> Unit,
-    val onBuildCsv: () -> String,
-    val onBuildPlainText: () -> String,
-    val onExportPdf: suspend () -> Result<File>,
-    val onNavigateToPro: () -> Unit,
-)
 
 @Composable
 fun KitMatrixScreen(

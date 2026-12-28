@@ -48,21 +48,8 @@ import androidx.compose.ui.unit.dp
 import com.northfield.lugtone.R
 import com.northfield.lugtone.data.billing.ProPlan
 import com.northfield.lugtone.ui.LugToneUiState
+import com.northfield.lugtone.ui.SettingsActions
 import com.northfield.lugtone.ui.theme.TabularMonoMedium
-
-data class SettingsActions(
-    val onPurchasePlan: (Activity, ProPlan) -> Unit,
-    val onRestorePurchases: () -> Unit,
-    val onToggleProPreview: (Boolean) -> Unit,
-    val onSignInGoogle: (Activity) -> Unit,
-    val onSignOut: () -> Unit,
-    val onSyncVault: () -> Unit,
-    val onToggleDynamicColor: (Boolean) -> Unit,
-    val onToggleHapticLock: (Boolean) -> Unit,
-    val onAdjustA4Hz: (Double) -> Unit,
-    val onExportBackupJson: () -> String,
-    val onImportBackupJson: (String) -> Unit,
-)
 
 @Composable
 fun SettingsAndProScreen(

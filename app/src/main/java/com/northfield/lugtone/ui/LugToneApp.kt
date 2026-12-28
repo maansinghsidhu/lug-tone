@@ -39,12 +39,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.northfield.lugtone.R
 import com.northfield.lugtone.ui.advisor.AiAdvisorScreen
-import com.northfield.lugtone.ui.kit.KitMatrixActions
 import com.northfield.lugtone.ui.kit.KitMatrixScreen
-import com.northfield.lugtone.ui.settings.SettingsActions
 import com.northfield.lugtone.ui.settings.SettingsAndProScreen
 import com.northfield.lugtone.ui.theme.LugToneTheme
-import com.northfield.lugtone.ui.workbench.WorkbenchActions
 import com.northfield.lugtone.ui.workbench.WorkbenchScreen
 
 @Composable

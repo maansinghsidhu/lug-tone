@@ -70,25 +70,12 @@ import com.northfield.lugtone.domain.tuning.LugAction
 import com.northfield.lugtone.domain.tuning.StarPatternSequencer
 import com.northfield.lugtone.domain.tuning.StarSequenceStatus
 import com.northfield.lugtone.ui.LugToneUiState
+import com.northfield.lugtone.ui.RadialDrumheadState
+import com.northfield.lugtone.ui.WorkbenchActions
 import com.northfield.lugtone.ui.components.RadialDrumheadCanvas
-import com.northfield.lugtone.ui.components.RadialDrumheadState
 import com.northfield.lugtone.ui.theme.TabularMonoMedium
 import com.northfield.lugtone.ui.theme.TabularMonoSmall
 import java.util.Locale
-
-data class WorkbenchActions(
-    val onSelectShell: (String) -> Unit,
-    val onSetHeadSide: (HeadSide) -> Unit,
-    val onSelectLug: (Int) -> Unit,
-    val onAdvanceStar: () -> Unit,
-    val onToggleMic: (Boolean) -> Unit,
-    val onStrikeSample: () -> Unit,
-    val onSetManualLugHz: (Int, Double) -> Unit,
-    val onClearLugs: () -> Unit,
-    val onAdjustTargetHz: (Double) -> Unit,
-    val onSetLugCount: (Int) -> Unit,
-    val onToggleBandLock: (Boolean) -> Unit,
-)
 
 @Composable
 fun WorkbenchScreen(
